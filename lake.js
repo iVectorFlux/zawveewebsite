@@ -26,7 +26,7 @@ function prepare(){
   patch.fillRect(-1,-1,2,2)
   reset()
 }
-for(let n=0;n<720;n++){
+for(let n=0;n<480;n++){
   const x=Math.random()*900, y=Math.random()*152
   if(x<Math.min(310,y*2.3+30)) continue
   glints.push({x,y,phase:Math.random()*6.28,length:2+Math.random()*(6+y*.14)})
@@ -62,6 +62,50 @@ function reader(){
   }
 }
 
+// Wind-driven swells with shorter crossing waves. Depth compresses the
+// spacing toward the far shore, where a crest spans fewer screen pixels.
+function swell(x,y,t){
+  const depth=110*Math.log1p(y/48)
+  return 1.6*sin(depth*.123+x*.031-t*1.25)
+    + .88*sin(depth*.176-x*.046-t*1.67)
+    + .42*cos(depth*.31+x*.078-t*2.02)
+}
+
+// Shade the moving surface separately, leaving the painted shoreline fixed.
+const waves=document.createElement('canvas')
+waves.width=540
+waves.height=152
+const waveCtx=waves.getContext('2d')
+const pixels=waveCtx.createImageData(waves.width,waves.height)
+const rows=Array.from({length:waves.height},(_,y)=>({
+  depth:110*Math.log1p(y/48),
+  strength:Math.min(y/22,1)*(.47+y/230),
+  bank:Math.max(0,Math.min(310,2.36*y+14))
+}))
+function lakeLight(t){
+  const data=pixels.data
+  const contrast=width<650?1.32:1
+  let i=0
+  for(const {depth,strength,bank} of rows){
+    const a=depth*.123-t*1.25, b=depth*.176-t*1.67, c=depth*.31-t*2.02
+    for(let j=0;j<waves.width;j++,i+=4){
+      const x=j*900/waves.width
+      if(x<bank)continue
+      const slope=.52*cos(a+x*.031)+.35*cos(b-x*.046)-.21*sin(c+x*.078)
+      const shimmer=sin(depth*1.05-t*2.74-x*.058+slope*3)
+      const facing=slope+.21*shimmer
+      const lit=facing>0
+      data[i]=lit?234:5
+      data[i+1]=lit?255:77
+      data[i+2]=lit?247:108
+      data[i+3]=Math.min(1,(x-bank)/27)*strength*contrast*
+        (Math.abs(facing)*49+Math.max(0,facing-.91)*260)
+    }
+  }
+  waveCtx.putImageData(pixels,0,0)
+  water.drawImage(waves,0,0,900,152)
+}
+
 function sunlight(t,brightness){
   water.save()
   const glow=water.createRadialGradient(450,0,0,450,0,140)
@@ -76,7 +120,7 @@ function sunlight(t,brightness){
     water.globalAlpha=brightness*(.48+.37*sin(i*12+t*3))*(1-y/185)
     water.fillStyle=i%3?'#fffde2':'#ffcf57'
     water.beginPath()
-    water.ellipse(x,y+sin(t*2+i)*.65,3+6*(1+cos(i+t)),.55,0,0,2*PI)
+    water.ellipse(x,y+swell(x,y,t)*.72,3+6*(1+cos(i+t)),.55,0,0,2*PI)
     water.fill()
   }
   water.restore()
@@ -84,11 +128,13 @@ function sunlight(t,brightness){
 
 function boat(t){
   const x=497+68*cos(t*.18+1.03)
-  const y=54+2*sin(.55*t)+.85*sin(2.4*t)
-  const roll=.036*sin(1.85*t)
+  const left=swell(x-29,54,t), right=swell(x+29,54,t)
+  const y=54+(left+right)*.5+.6*sin(.55*t)
+  const roll=(right-left)/65
   for(let i=0;i<3;i++){
     const age=(t*.32+i/3)%1
-    ring(x+5*age,y,28+age*36,.56*(1-age))
+    const trailing=497+68*cos((t-age*2.3)*.18+1.03)
+    ring(trailing,y+age,31+age*34,.43*(1-age))
   }
   water.save()
   water.translate(x,y)
@@ -104,7 +150,8 @@ function boat(t){
     water.globalAlpha=.56*(1-i/15)
     water.fillStyle=i%4===0?'#93424a':'#ad2538'
     const edge=27+cos(i*.27)*2
-    water.fillRect(-edge+sin(i+t*3)*(1+i*.2),i,2*edge,.88)
+    const shift=swell(x,y+i*1.6,t)*(1+i*.18)
+    water.fillRect(-edge+shift,i,2*edge,.88)
   }
   water.globalAlpha=1
   water.rotate(roll)
@@ -160,6 +207,112 @@ function flock(t){
     birds.restore()
   }
 }
+// Foreground in local coordinates, measured upward from each bottom corner.
+// A shared gust travels across the bank. Longer stems bend farther at the tip.
+const shore=document.querySelector('.shore')
+const plants=shore.getContext('2d')
+const greens=['#236345','#468139','#7fa72c','#b4c944','#386c3b','#d0d956']
+function makeBank(seed){
+  const random=()=> (seed=seed*16807%2147483647)/2147483647
+  const blades=Array.from({length:165},()=>{
+    const x=random()**1.5*130-12
+    const length=(12+random()**1.5*108)*(1-Math.max(0,x)/142)
+    return {x,length,lean:(random()-.38)*length*.95,
+      thickness:1.2+random()*6,shade:greens[Math.floor(random()*greens.length)]}
+  })
+  return blades.sort((a,b)=>b.length-a.length)
+}
+const banks=[makeBank(18),makeBank(301)]
+const flowers=[
+  [[-3,112,28,9,0],[34,84,19,13,1],[72,70,20,7,0],[14,64,4,10,0],
+   [50,42,25,10,0],[89,30,23,7,1],[32,29,6,8,1]],
+  [[18,110,15,10,0],[6,75,6,10,1],[46,70,13,8,0],[64,42,33,10,1],[23,41,11,13,0]]
+]
+function bloom(radius,white,angle){
+  const p=plants
+  p.save()
+  p.rotate(angle)
+  p.scale(radius,radius*.74)
+  const count=white?12:7
+  for(let i=0;i<count;i++){
+    p.rotate(2*PI/count)
+    p.fillStyle=white?(i%2?'#fffef4':'#ffefc7'):(i%2?'#ffbc19':'#ffde32')
+    p.beginPath()
+    p.ellipse(.58,0,.46+.065*sin(i*8),white?.159:.31,0,0,2*PI)
+    p.fill()
+    p.fillStyle=white?'#e9dba8':'#fc9415'
+    p.beginPath()
+    p.ellipse(.37,0,.26,.047,0,0,2*PI)
+    p.fill()
+  }
+  p.fillStyle=white?'#ee9a10':'#cd630a'
+  p.beginPath()
+  p.arc(0,0,.33,0,2*PI)
+  p.fill()
+  p.fillStyle='#ffda35'
+  p.beginPath()
+  p.arc(-.045,-.08,.23,0,2*PI)
+  p.fill()
+  p.restore()
+}
+function drawBank(side,t,scale){
+  const p=plants
+  const gust=1.04*t-side*2
+  const bend=x=>.12*sin(gust-x*.018)+.052*sin(t*2.3-x*.036+side)
+  p.save()
+  p.translate(side?shore.width:0,shore.height)
+  p.scale(side?-scale:scale,-scale)
+  const direction=side?-1:1
+  function blade(x,y,h,lean,w,shade){
+    const dx=lean+h*direction*bend(x)
+    const tip=y+h-.15*dx*dx/h
+    p.beginPath()
+    p.moveTo(x-w*.5,y)
+    p.quadraticCurveTo(x+dx*.22-w*.6,y+h*.69,x+dx,tip)
+    p.quadraticCurveTo(x+dx*.28+w*.67,y+h*.62,x+w*.5,y)
+    p.fillStyle=shade
+    p.fill()
+    p.beginPath()
+    p.moveTo(x,y)
+    p.quadraticCurveTo(x+dx*.26,y+h*.61,x+dx,tip)
+    p.strokeStyle='#faff9a72'
+    p.lineWidth=.56
+    p.stroke()
+  }
+  p.fillStyle='#386638'
+  p.beginPath()
+  p.moveTo(0,0)
+  p.lineTo(0,57)
+  p.quadraticCurveTo(30,12,112,0)
+  p.fill()
+  for(const b of banks[side])blade(b.x,-3,b.length,b.lean,b.thickness,b.shade)
+  for(const [x,h,lean,r,white] of flowers[side]){
+    const dx=lean+direction*bend(x)*h
+    const y=h-dx*dx/(2*h)
+    const slope=dx/h
+    p.beginPath()
+    p.moveTo(x,0)
+    p.quadraticCurveTo(x+lean*.12,h*.62,x+dx,y)
+    p.lineWidth=1.6
+    p.strokeStyle='#557a28'
+    p.stroke()
+    blade(x+dx*.15,y*.36,h*.31,-h*.22,6,'#8fae30')
+    blade(x+dx*.35,y*.56,h*.25,h*.19,5,'#9abe36')
+    p.save()
+    p.translate(x+dx,y)
+    bloom(r,white,-slope*.65+.12*sin(t*2+x))
+    p.restore()
+  }
+  for(let i=0;i<43;i++)blade(i*2.7,-4,7+(1+sin(i*32))*14*(1-i/50),10*cos(i),4,greens[i%6])
+  p.restore()
+}
+function shoreline(t){
+  plants.clearRect(0,0,shore.width,shore.height)
+  const scale=shore.height/150
+  drawBank(0,t,scale)
+  drawBank(1,t,scale*.68)
+}
+
 function paint(ms){
   if(!reduced.matches){
     frame=requestAnimationFrame(paint)
@@ -168,9 +321,11 @@ function paint(ms){
   last=ms
   const t=ms/1000
   flock(t)
+  shoreline(t)
   water.clearRect(0,0,900,152)
   water.globalAlpha=1
   water.drawImage(surface,494,23,113,61)
+  lakeLight(t)
   sunlight(t,reduced.matches?1:Math.min(1,t/5))
   water.fillStyle='#fffde4'
   for(const {x,y,phase,length} of glints){
@@ -179,7 +334,7 @@ function paint(ms){
     if(!light)continue
     water.globalAlpha=light*(.43+.42*cos(x*.022-t*.45)**2)
     water.beginPath()
-    water.ellipse(x+sin(t*.91+phase)*8,y+sin(wave*.65)*1.5,
+    water.ellipse(x+sin(t*.91+phase)*8,y+swell(x,y,t),
       length*(.2+.45*light),.31+y*.004,0,0,PI*2)
     water.fill()
   }
@@ -208,7 +363,7 @@ function reset(){
   const scale=Math.min(2,devicePixelRatio)
   width=sky.clientWidth
   height=sky.clientHeight
-  for(const surface of [sky,lake]){
+  for(const surface of [sky,lake,shore]){
     surface.width=surface.clientWidth*scale
     surface.height=surface.clientHeight*scale
   }
@@ -220,6 +375,7 @@ function reset(){
 const observer=new ResizeObserver(reset)
 observer.observe(lake)
 observer.observe(sky)
+observer.observe(shore)
 reduced.addEventListener('change',reset)
 document.addEventListener('visibilitychange',reset)
 if(image.complete && image.naturalWidth)prepare()
