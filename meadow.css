@@ -1,0 +1,53 @@
+@font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
+body{margin:0;color:#102e54}
+main{position:relative;isolation:isolate;height:100vh;height:100dvh;overflow:hidden;background:#88d2ff}
+.landscape,.landscape img,.clouds,canvas,main:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.landscape{z-index:-2}
+.clouds{
+  width:110%;left:-5%;
+  background:url(assets/meadow.webp) center/100% 100%;
+  mask-image:linear-gradient(black 57%,transparent 66%);
+  animation:drift 38s ease-in-out infinite alternate -13s
+}
+canvas{top:auto;height:38%}
+main:after{content:"";background:linear-gradient(#ffffff42,transparent 65%);z-index:-1}
+h1{
+  position:absolute;top:40%;width:100%;translate:0 -50%;margin:0;
+  font:750 min(5.9vw,12vh)/1.075 Inter,sans-serif;letter-spacing:-.052em;
+  text-align:center;animation:enter .8s both
+}
+span{position:relative;white-space:nowrap}
+span svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.24em;fill:#ffda32;z-index:-1;animation:underline .7s .45s both}
+@keyframes drift{from{transform:translateX(-4.5%)}to{transform:translateX(4.5%)}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+@keyframes underline{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-aspect-ratio: 1/1){
+  h1{width:94%;left:3%;font-size:9.1vw;text-wrap:balance}
+  br{display:none}
+  .landscape{width:110%;left:-5%}
+}
+@media(max-aspect-ratio: 2/3){
+  .landscape{width:114%;left:-7%}
+  h1{font-size:9.4vw;top:41%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}canvas,.clouds{display:none}}
+/* Keep the painted foreground in proportion on portrait screens. */
+@media(max-aspect-ratio:1/1){
+  .landscape{
+    --field-height:clamp(60%,118vw,84%);
+    background:linear-gradient(#51bafa,#94defe 49%,#b3ecfc 82%);
+  }
+  .landscape img{
+    top:auto;height:var(--field-height);
+    mask-image:linear-gradient(transparent 58%,black 66%)
+  }
+  .clouds{height:105%;mask-image:linear-gradient(black 56%,transparent 66%)}
+  canvas{height:calc(var(--field-height) * .38)}
+}
+@media(max-aspect-ratio:2/3){
+  .landscape{width:108%;left:-4%}
+  .clouds{height:92%;top:14%;mask-image:linear-gradient(transparent,black 13% 58%,transparent 68%)}
+}
+@media(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){
+  .clouds{display:block}
+}
