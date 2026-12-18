@@ -1,0 +1,23 @@
+button,.switch{color:inherit;font:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button,.switch,.controls{display:flex;align-items:center;gap:.55em;border-radius:100px;white-space:nowrap;transition:scale .2s,background .2s}
+button>svg,.switch svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.switch{position:absolute;top:4%;right:4%;font-size:clamp(15px,1.3vw,22px);height:clamp(30px,min(3.1vw,5.3vh),60px);text-decoration:none;letter-spacing:-.025em}
+.switch:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #147359;outline-offset:4px}
+dialog{border:0;width:min(90vw,650px);padding:0;max-height:94dvh;background:#fffcf5;color:#163c37;border-radius:26px;box-shadow:0 20px 80px #142f3e44}
+dialog::backdrop{background:#07263659;backdrop-filter:blur(9px)}
+.lab{padding:20px clamp(15px,4vw,36px) 30px;text-align:center}
+.lab nav{display:flex;align-items:center;gap:6px}
+.lab nav button{height:48px;width:48px;justify-content:center}
+.lab nav img{height:32px}
+.lab nav button:hover,.lab nav [aria-pressed=true]{background:#e5efdf}
+.lab .close{margin-left:auto;font-size:28px;width:40px;height:40px}
+.lab h2{font:inherit;font-size:clamp(23px,4.6vw,36px);margin:24px 0 0;letter-spacing:-.04em}
+.lab .diagram{width:100%;height:min(33dvh,50vw,270px);margin:10px auto;display:block}
+.lab p{font:inherit;font-size:clamp(16px,2.6vw,20px);line-height:1.36;min-height:2.72em;max-width:440px;margin:20px auto 0}
+.controls{justify-content:center;flex-wrap:wrap;gap:10px}
+.controls label{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.controls input{accent-color:#166c59;width:min(215px,60vw);height:30px;cursor:pointer;margin:0}
+.controls button{padding:.72em 1.3em;color:white;background:#124d41}
+.lab output{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){button,.switch{transition:none}}

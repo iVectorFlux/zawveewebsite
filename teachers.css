@@ -1,0 +1,56 @@
+@font-face{font-family:Caveat;src:url(assets/caveat.woff2);font-display:swap}
+.classroom{
+  --ink:#163c37;position:relative;height:100dvh;min-height:520px;overflow:hidden;
+  color:var(--ink);background-color:#fffcf3;
+  background-image:linear-gradient(#719c9517 1px,transparent 1px),linear-gradient(90deg,#719c9517 1px,transparent 1px);
+  background-position:center;background-size:clamp(24px,2.6vw,48px) clamp(24px,2.6vw,48px)
+}
+.classroom .switch{left:4%;right:auto}
+.switch svg{rotate:180deg}
+.intro{position:absolute;text-align:center;top:15%;width:100%}
+h1,p{margin:0;font-weight:400}
+h1{font-size:min(5.8vw,9.2dvh);letter-spacing:-.055em;line-height:1.08}
+em{position:relative;font-style:normal}
+em svg{position:absolute;bottom:-.06em;left:0;width:100%;fill:#ffb51b}
+p{font-size:clamp(16px,min(1.65vw,2.65dvh),30px);margin-top:.8em;letter-spacing:-.025em}
+.track{position:absolute;inset:0;pointer-events:none;max-width:185vh;margin:auto}
+.track button{pointer-events:auto}
+.path{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#55877f;stroke-dasharray:5 10;stroke-width:2;stroke-linecap:round;opacity:.65}
+.stop{position:absolute;translate:-50% 0;font:400 clamp(23px,min(2.2vw,3.6dvh),38px)/1 Caveat,cursive;display:grid;justify-items:center}
+.stop img{height:min(14.6dvh,11.5vw);filter:drop-shadow(0 .28em .18em #53422225);transition:scale .25s;transform-origin:bottom}
+.stop:hover img{scale:1.08}
+.stop span{margin-top:.42em;rotate:-4deg}
+.stop:nth-child(odd) span{rotate:3deg}
+.globe{left:11%;top:40%}
+.flask{left:29%;top:49%}
+.triangle{left:47%;top:58%}
+.magnet{left:65%;top:67%}
+.classroom .launch{position:absolute;left:85%;top:80%;translate:-50% 0;background:#124d41;color:white;padding:1em 1.45em;font-size:clamp(15px,1.38vw,25px);box-shadow:0 4px #062f25,0 10px 20px #00442b22}
+.launch:hover{scale:1.045}
+.ball{width:clamp(24px,min(3.6vw,5.8dvh),70px);aspect-ratio:1;position:absolute;top:0;left:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff7c5 0%,#ffb443 10%,#ff6b24 38%,#e33a0c 76%,#ad3517);box-shadow:inset -2px -3px 4px #9a2d1952,0 5px 8px #a7441124;transform-origin:50% 100%;visibility:hidden}
+.classroom .replay{position:absolute;bottom:6%;left:5%;font-size:16px;color:#315b51;padding:.6em}
+.replay:hover{text-decoration:underline}
+@media(max-aspect-ratio:1/1){
+  .classroom header{left:5%;translate:none;font-size:clamp(24px,6.7vw,32px)}
+  .classroom .switch{right:4%;left:auto}
+  .intro{top:13%}
+  h1{font-size:min(9.6vw,7.5dvh)}
+  p{font-size:clamp(15px,4.25vw,23px);margin-top:.65em}
+  .stop{font-size:min(6vw,3.1dvh)}
+  .stop img{height:min(10.7dvh,22vw)}
+  .stop span{margin-top:.24em}
+  .globe{left:22%;top:33%}
+  .flask{left:78%;top:46%}
+  .triangle{left:22%;top:59%}
+  .magnet{left:78%;top:72%}
+  .classroom .launch{left:48%;top:90%;font-size:clamp(14px,2dvh,20px);padding:.78em 1.15em}
+  .classroom .replay{bottom:3%;left:3%;font-size:0;width:42px;height:42px;justify-content:center}
+  .replay svg{min-width:21px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .classroom{min-height:360px}
+  .intro{top:13%}
+  .stop{font-size:20px}
+  .classroom .launch{font-size:13px;padding:.7em 1em}
+}
+@media(prefers-reduced-motion:reduce){.replay{display:none}}
