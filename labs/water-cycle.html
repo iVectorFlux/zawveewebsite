@@ -1,0 +1,3734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Water cycle — Zawvee</title>
+  
+  <!-- Inter Font & KaTeX -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #ffffff;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 20px 48px;
+    }
+
+    /* Top Navigation & Mode Switcher */
+    .top-header {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .specs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      font-size: 12px;
+      color: #1e293b;
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spec-item strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .spec-pill {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .spec-divider {
+      color: #475569;
+    }
+
+    .view-switcher {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .switch-btn {
+      background: none;
+      border: none;
+      color: #1e293b;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .switch-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .switch-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Showcase Layout */
+    .showcase-container {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .showcase-grid-top {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* 1. Pill Mode (In-Chat Capsule) */
+    .chat-pill-card {
+      width: 100%;
+      max-width: 350px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+    }
+
+    .chat-pill-card:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+    }
+
+    .pill-icon-box {
+      width: 76px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pill-icon-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pill-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .pill-formula {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .pill-subtitle {
+      font-size: 11px;
+      color: #334155;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-expand-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .chat-pill-card:hover .pill-expand-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    /* 2. Mobile Screen (375px × 540px) */
+    .mobile-phone-frame {
+      width: 100%;
+      max-width: 375px;
+      height: 540px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 26px;
+      box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mobile-phone-frame .phone-stage {
+      height: 285px;
+      min-height: 285px;
+      width: 100%;
+      position: relative;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .phone-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mobile-phone-frame .phone-controls {
+      height: 255px;
+      width: 100%;
+      padding: 14px 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Stage Top Controls (Phase labels + AI Explain Button) */
+    .stage-toggle-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .stage-toggle-btn:hover {
+      background: #ffffff;
+      border-color: #475569;
+      color: #0f172a;
+    }
+
+    .stage-toggle-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Built-in "✨ Let AI explain" Stage Button */
+    .ai-explain-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 12;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      user-select: none;
+    }
+
+    .ai-explain-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.44);
+      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+    }
+
+    .ai-explain-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ai-explain-btn.ai-active {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 4px 14px rgba(15, 23, 42, 0.3);
+    }
+
+    .ai-sparkle-icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      animation: sparklePulse 2.4s ease-in-out infinite;
+    }
+
+    .ai-explain-btn .ai-voice-wave {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .ai-explain-btn .ai-voice-wave span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: #60a5fa;
+    }
+
+    .ai-explain-btn.ai-active .ai-sparkle-icon {
+      display: none;
+    }
+
+    .ai-explain-btn.ai-active .ai-voice-wave {
+      display: inline-flex;
+    }
+
+    .ai-explain-btn.ai-active .ai-voice-wave span:nth-child(1) { animation: waveBar 0.55s ease-in-out infinite 0.0s; }
+    .ai-explain-btn.ai-active .ai-voice-wave span:nth-child(2) { animation: waveBar 0.55s ease-in-out infinite 0.15s; }
+    .ai-explain-btn.ai-active .ai-voice-wave span:nth-child(3) { animation: waveBar 0.55s ease-in-out infinite 0.3s; }
+    .ai-explain-btn.ai-active .ai-voice-wave span:nth-child(4) { animation: waveBar 0.55s ease-in-out infinite 0.1s; }
+
+    @keyframes waveBar {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; background: #38bdf8; }
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.18) rotate(8deg); }
+    }
+
+    .cycle-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      font-size: 10.5px;
+      color: #0369a1;
+      font-weight: 600;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      z-index: 8;
+      transition: opacity 0.2s ease;
+    }
+
+    .cycle-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284c7;
+    }
+
+    /* Math Formula Box (Standardized) */
+    .math-formula-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .math-header-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: 0.2px;
+      margin-bottom: 2px;
+    }
+
+    .primary-equation {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .live-substitution {
+      font-size: 11.5px;
+      color: #475569;
+      min-height: 18px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sliders List */
+    .sliders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slider-row.ai-controlling {
+      background: rgba(37, 99, 235, 0.06);
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .slider-label-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .slider-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .slider-row.ai-controlling .slider-val {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      touch-action: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .range-slider::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.11);
+      cursor: pointer;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: #0284c7;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+      border: 2.5px solid #ffffff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .range-slider::-webkit-slider-thumb:active,
+    .slider-row.ai-controlling .range-slider::-webkit-slider-thumb {
+      transform: scale(1.24);
+      background: #2563eb;
+      box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.22), 0 3px 10px rgba(37, 99, 235, 0.45);
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0284c7;
+      cursor: pointer;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+
+    /* Dynamic Takeaway Card (One-Glance Understanding) */
+    .takeaway-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .takeaway-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .takeaway-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .takeaway-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .takeaway-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #0369a1;
+      line-height: 1.38;
+    }
+
+    /* 3. Desktop Mode (880px × 490px) */
+    .desktop-card {
+      width: 100%;
+      max-width: 880px;
+      height: 490px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .desktop-card .math-panel {
+      width: 370px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(15, 23, 42, 0.07);
+      background: #ffffff;
+    }
+
+    .desktop-card .stage-panel {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .stage-panel canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 4. Slide-Over Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-content,
+    .drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-overlay.active .drawer-content,
+    .drawer-overlay.active .drawer-panel {
+      transform: translateY(0);
+    }
+
+    .drawer-handle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .drawer-notch {
+      width: 36px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: 0 auto;
+    }
+
+    .drawer-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: none;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .drawer-close-btn:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .drawer-stage {
+      height: 285px;
+      min-height: 240px;
+      width: 100%;
+      background: #ffffff;
+      position: relative;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .drawer-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .drawer-controls {
+      padding: 14px 18px 20px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================================
+       AI CO-PILOT VIRTUAL CURSOR & LIVE SUBTITLE BAR
+       ========================================================================= */
+    .ai-virtual-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      z-index: 99995;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.85);
+      transition: opacity 0.25s ease;
+    }
+
+    .ai-virtual-cursor.visible {
+      opacity: 1;
+    }
+
+    .ai-cursor-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: rgba(29, 100, 232, 0.12);
+      border: 1.8px solid rgba(29, 100, 232, 0.65);
+      opacity: 0;
+      transform: scale(0.72);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .ai-virtual-cursor.dragging .ai-cursor-ring {
+      opacity: 1;
+      transform: scale(1.08);
+      background: rgba(29, 100, 232, 0.16);
+      border-color: #1d64e8;
+      box-shadow: 0 0 0 6px rgba(29, 100, 232, 0.14);
+    }
+
+    .ai-cursor-pointer {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 21px;
+      height: 21px;
+      filter: drop-shadow(0 3px 8px rgba(25, 35, 52, 0.28));
+    }
+
+    .ai-cursor-tag {
+      display: none !important;
+    }
+
+    /* Isolated View Modes */
+    body.mode-pill .mobile-section,
+    body.mode-pill .desktop-section { display: none !important; }
+
+    body.mode-mobile .pill-section,
+    body.mode-mobile .desktop-section { display: none !important; }
+
+    body.mode-desktop .pill-section,
+    body.mode-desktop .mobile-section { display: none !important; }
+  
+    /* Responsive Mobile Guard */
+    @media (max-width: 960px) {
+      body {
+        padding: 12px 14px 32px;
+      }
+      .desktop-card {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-width: 100%;
+      }
+      .desktop-card .stage-panel {
+        height: 285px;
+        order: 1;
+      }
+      .desktop-card .math-panel {
+        order: 2;
+        border-right: none;
+        border-top: 1px solid rgba(15, 23, 42, 0.07);
+        width: 100%;
+      }
+    }
+  </style>
+  <script id="zawvee-admin-view-init">
+  (function(){try{var p=new URLSearchParams(window.location.search),v=(p.get('view')||'').toLowerCase(),a=p.get('admin')==='1'||p.get('showcase')==='1';if(v)document.documentElement.classList.add('admin-view-'+v);if(a)document.documentElement.classList.add('admin-showcase');}catch(e){}})();
+</script>
+<style id="zawvee-head-guard">
+  .top-header,
+  .view-switcher,
+  .mode-switcher,
+  .section-title,
+  .section-label,
+  .section-badge,
+  .mode-label,
+  .mode-header,
+  .specs-bar,
+  .page-intro,
+  .audience-switcher,
+  .showcase-footer-toggle {
+    display: none !important;
+  }
+  html.admin-showcase .top-header,
+  html.admin-showcase .view-switcher,
+  html.admin-showcase .mode-switcher {
+    display: flex !important;
+  }
+  @media (min-width: 769px) {
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .pill-section,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .chat-pill-card,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #sectionPill,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #section-pill,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-section,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #sectionPhone,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #sectionMobile,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #section-mobile,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .drawer-overlay,
+    html:not(.admin-view-pill):not(.admin-view-mobile):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #drawerOverlay {
+      display: none !important;
+    }
+  }
+  @media (max-width: 768px) {
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .pill-section,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .chat-pill-card,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #sectionPill,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #section-pill,
+    html:not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .drawer-overlay,
+    html:not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) #drawerOverlay,
+    html:not(.admin-view-desktop):not(.admin-view-all):not(.admin-showcase) .desktop-section,
+    html:not(.admin-view-desktop):not(.admin-view-all):not(.admin-showcase) .desktop-card,
+    html:not(.admin-view-desktop):not(.admin-view-all):not(.admin-showcase) #sectionDesktop {
+      display: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Virtual AI Co-Pilot Cursor -->
+  <div class="ai-virtual-cursor" id="aiVirtualCursor" aria-hidden="true">
+    <div class="ai-cursor-ring"></div>
+    <svg class="ai-cursor-pointer" viewBox="0 0 24 24" fill="none">
+      <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.53.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+    </svg>
+    <div class="ai-cursor-tag" id="aiCursorTag">Ai guide</div>
+  </div>
+
+  <!-- Top Navigation & Mode Switcher -->
+  <header class="top-header">
+    <div class="specs-bar">
+      <span class="spec-item"><strong>Topic:</strong> Water cycle & hydrologic dynamics</span>
+      <span class="spec-divider">•</span>
+      <span class="spec-item"><strong>Conservation:</strong> <span class="spec-pill">Precip = Evap + Runoff</span></span>
+    </div>
+
+    <nav class="view-switcher">
+      <button class="switch-btn active" data-view="all">All views</button>
+      <button class="switch-btn" data-view="pill">Pill capsule</button>
+      <button class="switch-btn" data-view="drawer">Mobile drawer</button>
+      <button class="switch-btn" data-view="mobile">Mobile screen</button>
+      <button class="switch-btn" data-view="desktop">Desktop card</button>
+    </nav>
+  </header>
+
+  <!-- Showcase Container -->
+  <main class="showcase-container">
+    
+    <!-- Top Row: Pill Mode & Mobile Screen -->
+    <div class="showcase-grid-top">
+      
+      <!-- 1. Pill Mode -->
+      <div class="view-section pill-section">
+        <div class="section-title">
+          <span>In-chat capsule card</span>
+          <span class="section-badge">350px width</span>
+        </div>
+
+        <div class="chat-pill-card" id="chatPillCard" title="Click to open mobile drawer">
+          <div class="pill-icon-box">
+            <canvas id="pillCanvas" width="152" height="104"></canvas>
+          </div>
+          <div class="pill-content">
+            <div class="pill-formula" id="pillKatex">Water cycle</div>
+            <div class="pill-subtitle" id="pillSubtitle">Sun: 75% • Temp: 24°C</div>
+          </div>
+          <div class="pill-expand-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Mobile Screen -->
+      <div class="view-section mobile-section">
+        <div class="section-title">
+          <span>Mobile phone screen</span>
+          <span class="section-badge">375 × 540 px</span>
+        </div>
+
+        <div class="mobile-phone-frame">
+          <div class="phone-stage" id="mobileStage">
+            <canvas id="mobileCanvas" width="375" height="285"></canvas>
+            <button type="button" class="ai-explain-btn" id="mobileAiBtn">
+              <svg class="ai-sparkle-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+              <span class="ai-voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span class="ai-btn-label">Let AI explain</span>
+            </button>
+            <button type="button" class="stage-toggle-btn active" id="mobileToggleLabels">
+              <span>Phase labels</span>
+            </button>
+          </div>
+
+          <div class="phone-controls">
+            <div class="math-formula-box">
+              <div class="math-header-label">Where does rain come from?</div>
+              <div class="primary-equation" id="mobileFormula">The water cycle</div>
+              
+            </div>
+
+            <div class="sliders-list">
+              <div class="slider-row" id="mobileSunRow">
+                <div class="slider-label-row">
+                  <span class="slider-label-left">Sunshine</span>
+                  <span class="slider-val" id="mobileSunVal">Bright</span>
+                </div>
+                <input type="range" class="range-slider" id="mobileSunSlider" min="0" max="100" step="1" value="75">
+              </div>
+
+              <div class="slider-row" id="mobileTempRow">
+                <div class="slider-label-row">
+                  <span class="slider-label-left">Air temperature</span>
+                  <span class="slider-val" id="mobileTempVal">Warm</span>
+                </div>
+                <input type="range" class="range-slider" id="mobileTempSlider" min="-5" max="45" step="1" value="24">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Row: Desktop Mode -->
+    <div class="view-section desktop-section">
+      <div class="section-title">
+        <span>Desktop split card</span>
+        <span class="section-badge">880 × 490 px</span>
+      </div>
+
+      <div class="desktop-card">
+        <!-- Left Math & Controls Panel -->
+        <div class="math-panel">
+          <div class="math-formula-box">
+            <div class="math-header-label">Where does rain come from?</div>
+            <div class="primary-equation" id="desktopFormula">The water cycle</div>
+            
+          </div>
+
+          <div class="sliders-list">
+            <div class="slider-row" id="desktopSunRow">
+              <div class="slider-label-row">
+                <span class="slider-label-left">Sunshine</span>
+                <span class="slider-val" id="desktopSunVal">Bright</span>
+              </div>
+              <input type="range" class="range-slider" id="desktopSunSlider" min="0" max="100" step="1" value="75">
+            </div>
+
+            <div class="slider-row" id="desktopTempRow">
+              <div class="slider-label-row">
+                <span class="slider-label-left">Air temperature</span>
+                <span class="slider-val" id="desktopTempVal">Warm</span>
+              </div>
+              <input type="range" class="range-slider" id="desktopTempSlider" min="-5" max="45" step="1" value="24">
+            </div>
+          </div>
+
+          <div class="takeaway-card" id="desktopTakeawayCard">
+            <div class="takeaway-header-row">
+              <span class="takeaway-badge" id="desktopTakeawayBadge">
+                <span class="takeaway-dot"></span>
+                <span id="desktopTakeawayBadgeText">Water cycle</span>
+              </span>
+              <span style="font-size: 11px; color: #0284c7; font-weight: 500;">Live takeaway</span>
+            </div>
+            <div class="takeaway-text takeaway" id="desktopTakeawayText">
+              The sun warms the sea, water vapour rises into a cloud, and rain falls back down.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stage Panel -->
+        <div class="stage-panel" id="desktopStage">
+          <canvas id="desktopCanvas" width="510" height="490"></canvas>
+          <button type="button" class="ai-explain-btn" id="desktopAiBtn">
+            <svg class="ai-sparkle-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+            <span class="ai-voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span class="ai-btn-label">Let AI explain</span>
+          </button>
+          <button type="button" class="stage-toggle-btn active" id="desktopToggleLabels">
+            <span>Phase labels</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mobile Card Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay">
+    <div class="drawer-content drawer-panel">
+      <div class="drawer-handle-bar">
+        <div style="width: 28px;"></div>
+        <div class="drawer-notch"></div>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn">✕</button>
+      </div>
+
+      <div class="drawer-stage" id="drawerStage">
+        <canvas id="drawerCanvas" width="420" height="285"></canvas>
+        <button type="button" class="ai-explain-btn" id="drawerAiBtn">
+          <svg class="ai-sparkle-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+          <span class="ai-voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="ai-btn-label">Let AI explain</span>
+        </button>
+        <button type="button" class="stage-toggle-btn active" id="drawerToggleLabels">
+          <span>Phase labels</span>
+        </button>
+      </div>
+
+      <div class="drawer-controls">
+        <div class="math-formula-box">
+          <div class="math-header-label">Where does rain come from?</div>
+          <div class="primary-equation" id="drawerFormula">The water cycle</div>
+          
+        </div>
+
+        <div class="sliders-list">
+          <div class="slider-row" id="drawerSunRow">
+            <div class="slider-label-row">
+              <span class="slider-label-left">Sunshine</span>
+              <span class="slider-val" id="drawerSunVal">Bright</span>
+            </div>
+            <input type="range" class="range-slider" id="drawerSunSlider" min="0" max="100" step="1" value="75">
+          </div>
+
+          <div class="slider-row" id="drawerTempRow">
+            <div class="slider-label-row">
+              <span class="slider-label-left">Air temperature</span>
+              <span class="slider-val" id="drawerTempVal">Warm</span>
+            </div>
+            <input type="range" class="range-slider" id="drawerTempSlider" min="-5" max="45" step="1" value="24">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CORE WATER CYCLE SIMULATION STATE & PHYSICS
+    // =========================================================================
+    const state = {
+      sunlight: 75,       // % (0 to 100)
+      temperature: 24,    // °C (-5 to 45)
+      showLabels: true,
+      time: 0,
+      aiSpotlight: null   // { target: 'sun'|'evaporation'|'cloud'|'precipitation'|'runoff', label: '...' }
+    };
+
+    // Semantic Canvas Targets (normalized 0..1 bounding frames for Cinema Focus Highlighter)
+    const CANVAS_TARGETS = {
+      sun:           { nx: 0.17, ny: 0.21, nw: 0.22, nh: 0.28, r: 36, color: '#d97706', label: 'Solar heat energy', sub: 'Drives ocean evaporation' },
+      evaporation:   { nx: 0.25, ny: 0.57, nw: 0.30, nh: 0.36, r: 44, color: '#0284c7', label: 'Rising water vapor', sub: 'Warm water turns to gas' },
+      cloud:         { nx: 0.64, ny: 0.24, nw: 0.38, nh: 0.28, r: 50, color: '#1d64e8', label: 'Condensation cloud', sub: 'Vapor cools into droplets' },
+      precipitation: { nx: 0.66, ny: 0.54, nw: 0.32, nh: 0.34, r: 46, color: '#2563eb', label: 'Falling precipitation', sub: 'Raindrops or snow crystals' },
+      runoff:        { nx: 0.54, ny: 0.72, nw: 0.34, nh: 0.26, r: 42, color: '#159a74', label: 'Mountain surface runoff', sub: 'Water returns to the sea' },
+      ocean:         { nx: 0.24, ny: 0.84, nw: 0.38, nh: 0.22, r: 44, color: '#0284c7', label: 'Ocean reservoir', sub: 'Stores surface water' }
+    };
+
+    // Smoothly interpolated Cinema Focus state (morphing rounded frame + optical brackets)
+    const aiFocusAnim = {
+      opacity: 0,
+      nx: 0.25,
+      ny: 0.57,
+      nw: 0.30,
+      nh: 0.36,
+      settle: 0,
+      lastTarget: null,
+      activeColor: '#1d64e8',
+      activeLabel: '',
+      activeSub: ''
+    };
+
+    const vaporParticles = [];
+    const rainParticles = [];
+
+    for (let i = 0; i < 40; i++) {
+      vaporParticles.push({
+        x: Math.random(),
+        y: Math.random(),
+        speed: 0.003 + Math.random() * 0.004,
+        size: 2 + Math.random() * 2.5,
+        alpha: 0.3 + Math.random() * 0.4
+      });
+    }
+
+    for (let i = 0; i < 60; i++) {
+      rainParticles.push({
+        x: Math.random(),
+        y: Math.random(),
+        speed: 0.015 + Math.random() * 0.015,
+        len: 6 + Math.random() * 8,
+        alpha: 0.4 + Math.random() * 0.4
+      });
+    }
+
+    // DOM Elements
+    const mobileCanvas = document.getElementById('mobileCanvas');
+    const desktopCanvas = document.getElementById('desktopCanvas');
+    const drawerCanvas = document.getElementById('drawerCanvas');
+    const pillCanvas = document.getElementById('pillCanvas');
+
+    const mobileSunSlider = document.getElementById('mobileSunSlider');
+    const mobileSunVal = document.getElementById('mobileSunVal');
+    const mobileTempSlider = document.getElementById('mobileTempSlider');
+    const mobileTempVal = document.getElementById('mobileTempVal');
+
+    const desktopSunSlider = document.getElementById('desktopSunSlider');
+    const desktopSunVal = document.getElementById('desktopSunVal');
+    const desktopTempSlider = document.getElementById('desktopTempSlider');
+    const desktopTempVal = document.getElementById('desktopTempVal');
+
+    const drawerSunSlider = document.getElementById('drawerSunSlider');
+    const drawerSunVal = document.getElementById('drawerSunVal');
+    const drawerTempSlider = document.getElementById('drawerTempSlider');
+    const drawerTempVal = document.getElementById('drawerTempVal');
+
+    const mobileToggleLabels = document.getElementById('mobileToggleLabels');
+    const desktopToggleLabels = document.getElementById('desktopToggleLabels');
+    const drawerToggleLabels = document.getElementById('drawerToggleLabels');
+
+    const mobileBadgeText = document.getElementById('mobileBadgeText');
+    const desktopBadgeText = document.getElementById('desktopBadgeText');
+
+    const chatPillCard = document.getElementById('chatPillCard');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+    function getRates() {
+      let evap = 0;
+      let precip = 0;
+      let runoff = 0;
+      if (state.sunlight > 5) {
+        evap = (state.sunlight / 100) * 3.6;
+        precip = evap * 1.15;
+        runoff = precip * 0.65;
+      }
+      return {
+        evap: Number(evap.toFixed(1)),
+        precip: Number(precip.toFixed(1)),
+        runoff: Number(runoff.toFixed(1)),
+        phase: state.sunlight <= 5 ? 'Calm (no evaporation)' : (state.temperature <= 2 ? 'Snowfall' : 'Rainfall')
+      };
+    }
+
+    // Words a child reads at a glance, in place of the rates and the formula.
+    function sunWord(v) { return v >= 70 ? 'Bright' : v >= 35 ? 'Some' : v > 5 ? 'A little' : 'None'; }
+    function airWord(v) { return v <= 2 ? 'Freezing' : v < 12 ? 'Chilly' : v < 22 ? 'Mild' : 'Warm'; }
+
+    function getTakeawayString() {
+      if (state.sunlight <= 5) return 'No sunshine, so no water rises. The cloud fades and the rain stops.';
+      if (state.temperature <= 2) return 'It is freezing up high, so the water in the cloud falls as snow on the mountains.';
+      if (state.sunlight < 35) return 'A little sunshine lifts only a little water, so just a light rain falls.';
+      return 'The sun warms the sea, water vapour rises into a cloud, and rain falls back down.';
+    }
+
+    function updateFormulas() {
+      const desktopTakeawayText = document.getElementById('desktopTakeawayText');
+      if (desktopTakeawayText) desktopTakeawayText.textContent = getTakeawayString();
+      const badge = document.getElementById('desktopTakeawayBadgeText');
+      if (badge) badge.textContent = state.sunlight <= 5 ? 'Calm sky' : state.temperature <= 2 ? 'Snow' : 'Rain';
+    }
+
+    function syncControls() {
+      const sVal = Math.round(state.sunlight);
+      const tVal = Math.round(state.temperature);
+
+      mobileSunSlider.value = sVal;
+      desktopSunSlider.value = sVal;
+      drawerSunSlider.value = sVal;
+
+      mobileSunVal.textContent = sunWord(sVal);
+      desktopSunVal.textContent = sunWord(sVal);
+      drawerSunVal.textContent = sunWord(sVal);
+
+      mobileTempSlider.value = tVal;
+      desktopTempSlider.value = tVal;
+      drawerTempSlider.value = tVal;
+
+      mobileTempVal.textContent = airWord(tVal);
+      desktopTempVal.textContent = airWord(tVal);
+      drawerTempVal.textContent = airWord(tVal);
+
+      [mobileToggleLabels, desktopToggleLabels, drawerToggleLabels].forEach(btn => {
+        if (btn) btn.classList.toggle('active', state.showLabels);
+      });
+
+      updateFormulas();
+    }
+
+    // Notify parent frame & Co-Pilot when student manually changes a control
+    function handleStudentControlChange(controlName, newValue) {
+      syncControls();
+      if (window.ZawveeAgent) {
+        window.ZawveeAgent.onStudentInput(controlName, newValue);
+      }
+    }
+
+    [mobileSunSlider, desktopSunSlider, drawerSunSlider].forEach(slider => {
+      slider.addEventListener('input', e => {
+        state.sunlight = parseFloat(e.target.value);
+        handleStudentControlChange('sunlight', state.sunlight);
+      });
+    });
+
+    [mobileTempSlider, desktopTempSlider, drawerTempSlider].forEach(slider => {
+      slider.addEventListener('input', e => {
+        state.temperature = parseFloat(e.target.value);
+        handleStudentControlChange('temperature', state.temperature);
+      });
+    });
+
+    [mobileToggleLabels, desktopToggleLabels, drawerToggleLabels].forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.showLabels = !state.showLabels;
+        handleStudentControlChange('showLabels', state.showLabels);
+      });
+    });
+
+    // Pill mode click opens Drawer
+    if (pillCanvas) {
+      pillCanvas.addEventListener('click', () => {
+        drawerOverlay.classList.add('active');
+      });
+    }
+    if (chatPillCard && chatPillCard.querySelector('.pill-expand-btn')) {
+      chatPillCard.querySelector('.pill-expand-btn').addEventListener('click', () => {
+        drawerOverlay.classList.add('active');
+      });
+    }
+    drawerCloseBtn.addEventListener('click', () => {
+      drawerOverlay.classList.remove('active');
+    });
+    drawerOverlay.addEventListener('click', e => {
+      if (e.target === drawerOverlay) {
+        drawerOverlay.classList.remove('active');
+      }
+    });
+
+    // View Switcher Tabs
+    const switchBtns = document.querySelectorAll('.switch-btn');
+    const pillSection = document.querySelector('.pill-section');
+    const mobileSection = document.querySelector('.mobile-section');
+    const desktopSection = document.querySelector('.desktop-section');
+    const topGrid = document.querySelector('.showcase-grid-top');
+
+    function applyView(view) {
+      switchBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
+      if (view === 'all') {
+        if (topGrid) topGrid.style.display = 'flex';
+        if (pillSection) pillSection.style.display = 'flex';
+        if (mobileSection) mobileSection.style.display = 'flex';
+        if (desktopSection) desktopSection.style.display = 'flex';
+        if (drawerOverlay) drawerOverlay.classList.remove('active');
+      } else if (view === 'pill') {
+        if (topGrid) topGrid.style.display = 'flex';
+        if (pillSection) pillSection.style.display = 'flex';
+        if (mobileSection) mobileSection.style.display = 'none';
+        if (desktopSection) desktopSection.style.display = 'none';
+        if (drawerOverlay) drawerOverlay.classList.remove('active');
+      } else if (view === 'mobile') {
+        if (topGrid) topGrid.style.display = 'flex';
+        if (pillSection) pillSection.style.display = 'none';
+        if (mobileSection) mobileSection.style.display = 'flex';
+        if (desktopSection) desktopSection.style.display = 'none';
+        if (drawerOverlay) drawerOverlay.classList.remove('active');
+      } else if (view === 'drawer') {
+        if (topGrid) topGrid.style.display = 'flex';
+        if (pillSection) pillSection.style.display = 'flex';
+        if (mobileSection) mobileSection.style.display = 'none';
+        if (desktopSection) desktopSection.style.display = 'none';
+        if (drawerOverlay) drawerOverlay.classList.add('active');
+      } else if (view === 'desktop') {
+        if (topGrid) topGrid.style.display = 'none';
+        if (pillSection) pillSection.style.display = 'none';
+        if (mobileSection) mobileSection.style.display = 'none';
+        if (desktopSection) desktopSection.style.display = 'flex';
+        if (drawerOverlay) drawerOverlay.classList.remove('active');
+      }
+    }
+
+    switchBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyView(btn.dataset.view));
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewParam = urlParams.get('view');
+    if (viewParam) {
+      applyView(viewParam);
+    }
+
+    // Canvas roundRect Polyfill
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        if (typeof r === 'undefined') r = 0;
+        if (typeof r === 'number') r = { tl: r, tr: r, br: r, bl: r };
+        var tl = r.tl || 0, tr = r.tr || 0, br = r.br || 0, bl = r.bl || 0;
+        this.beginPath();
+        this.moveTo(x + tl, y);
+        this.lineTo(x + w - tr, y);
+        this.quadraticCurveTo(x + w, y, x + w, y + tr);
+        this.lineTo(x + w, y + h - br);
+        this.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+        this.lineTo(x + bl, y + h);
+        this.quadraticCurveTo(x, y + h, x, y + h - bl);
+        this.lineTo(x, y + tl);
+        this.quadraticCurveTo(x, y, x + tl, y);
+        this.closePath();
+        return this;
+      };
+    }
+
+    // Physics Engine: update particle kinetics once per frame
+    function updatePhysics() {
+      if (state.sunlight > 5) {
+        const evapSpeedMultiplier = (state.sunlight / 75);
+        const activeEvapCount = Math.round(vaporParticles.length * (state.sunlight / 100));
+
+        for (let i = 0; i < activeEvapCount; i++) {
+          const p = vaporParticles[i];
+          p.y -= p.speed * evapSpeedMultiplier;
+          if (p.y < 0) {
+            p.y = 1.0;
+            p.x = 0.05 + Math.random() * 0.35;
+          }
+        }
+
+        const activeRainCount = Math.round(rainParticles.length * (state.sunlight / 100));
+        const rainRate = (state.sunlight / 100) * 1.5;
+
+        for (let i = 0; i < activeRainCount; i++) {
+          const p = rainParticles[i];
+          p.y += p.speed * rainRate;
+          if (p.y > 1.0) {
+            p.y = 0;
+            p.x = 0.55 + Math.random() * 0.3;
+          }
+        }
+      }
+    }
+
+    // Simulation Rendering Engine (HiDPI Crisp Graphics)
+    function renderSimulation(canvas, isMini = false) {
+      if (!canvas) return;
+      if (!isMini && canvas.offsetParent === null) return;
+
+      const w = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 0) || (isMini ? 152 : (canvas.id === 'desktopCanvas' ? 510 : 375));
+      const h = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 0) || (isMini ? 104 : (canvas.id === 'desktopCanvas' ? 490 : 285));
+      if (w <= 0 || h <= 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Studio Illuminated Atmosphere
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.75);
+      if (state.sunlight <= 5) {
+        skyGrad.addColorStop(0, '#f1f5f9');
+        skyGrad.addColorStop(0.5, '#f8fafc');
+        skyGrad.addColorStop(1, '#ffffff');
+      } else {
+        skyGrad.addColorStop(0, '#bae6fd');
+        skyGrad.addColorStop(0.5, '#e0f2fe');
+        skyGrad.addColorStop(1, '#ffffff');
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Radiant Sun (top left)
+      const sunX = w * 0.18;
+      const sunY = h * 0.22;
+      const sunR = isMini ? 10 : 24;
+      const sunIntensity = state.sunlight / 100;
+
+      if (state.sunlight > 0) {
+        const coronaGrad = ctx.createRadialGradient(sunX, sunY, sunR * 0.5, sunX, sunY, sunR * (1.6 + sunIntensity * 0.8));
+        coronaGrad.addColorStop(0, `rgba(251, 191, 36, ${0.25 + sunIntensity * 0.4})`);
+        coronaGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = coronaGrad;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR * (1.6 + sunIntensity * 0.8), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!isMini && state.sunlight > 10) {
+          ctx.strokeStyle = `rgba(245, 158, 11, ${0.25 + sunIntensity * 0.55})`;
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 8; i++) {
+            const angle = (i * Math.PI) / 4 + state.time * 0.3;
+            const r1 = sunR + 5;
+            const r2 = sunR + 10 + sunIntensity * 8;
+            ctx.beginPath();
+            ctx.moveTo(sunX + Math.cos(angle) * r1, sunY + Math.sin(angle) * r1);
+            ctx.lineTo(sunX + Math.cos(angle) * r2, sunY + Math.sin(angle) * r2);
+            ctx.stroke();
+          }
+        }
+      } else {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 3. Mountains & Terrain (Right side)
+      const isFreezing = state.temperature <= 2;
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.45, h * 0.82);
+      ctx.lineTo(w * 0.68, h * 0.36);
+      ctx.lineTo(w * 0.92, h * 0.82);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.55, h * 0.82);
+      ctx.lineTo(w * 0.82, h * 0.28);
+      ctx.lineTo(w * 1.08, h * 0.82);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dynamic Snow Cap on Mountain
+      const snowRatio = state.temperature <= 2 ? 0.45 : (state.temperature < 20 ? 0.25 : 0.12);
+      if (state.temperature < 32) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        const peakX = w * 0.82;
+        const peakY = h * 0.28;
+        const baseH = h * 0.82 - peakY;
+        const capH = baseH * snowRatio;
+        const leftSlopeX = peakX - (peakX - w * 0.55) * snowRatio;
+        const rightSlopeX = peakX + (w * 1.08 - peakX) * snowRatio;
+        ctx.moveTo(peakX, peakY);
+        ctx.lineTo(rightSlopeX, peakY + capH);
+        ctx.lineTo(peakX, peakY + capH * 0.88);
+        ctx.lineTo(leftSlopeX, peakY + capH);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      if (isFreezing) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        const p2X = w * 0.68;
+        const p2Y = h * 0.36;
+        const b2H = (h * 0.82 - p2Y) * 0.4;
+        ctx.moveTo(p2X, p2Y);
+        ctx.lineTo(p2X + (w * 0.92 - p2X) * 0.4, p2Y + b2H);
+        ctx.lineTo(p2X - (p2X - w * 0.45) * 0.4, p2Y + b2H);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Grassy Hills
+      ctx.fillStyle = isFreezing ? '#a7f3d0' : '#86efac';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.4, h * 0.82);
+      ctx.bezierCurveTo(w * 0.5, h * 0.72, w * 0.65, h * 0.74, w, h * 0.72);
+      ctx.lineTo(w, h);
+      ctx.lineTo(w * 0.4, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 4. Ocean / Lake Reservoir (Left to Center)
+      const oceanTop = h * 0.78;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.moveTo(0, oceanTop);
+      for (let x = 0; x <= w * 0.46; x += 10) {
+        const wave = Math.sin(x * 0.05 + state.time * 2) * (isMini ? 1 : 2.5);
+        ctx.lineTo(x, oceanTop + wave);
+      }
+      ctx.lineTo(w * 0.46, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.moveTo(0, oceanTop + 8);
+      for (let x = 0; x <= w * 0.46; x += 10) {
+        const wave = Math.sin(x * 0.05 + state.time * 2 + 1) * (isMini ? 1 : 2);
+        ctx.lineTo(x, oceanTop + 8 + wave);
+      }
+      ctx.lineTo(w * 0.46, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. River / Surface Runoff
+      ctx.strokeStyle = isFreezing ? '#7dd3fc' : '#38bdf8';
+      ctx.lineWidth = isMini ? 2 : 4;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.78, h * 0.48);
+      ctx.bezierCurveTo(w * 0.7, h * 0.6, w * 0.6, h * 0.7, w * 0.44, oceanTop + 4);
+      ctx.stroke();
+
+      if (!isMini && state.sunlight > 5) {
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 1.5;
+        const rippleOffset = (state.time * 20) % 30;
+        ctx.beginPath();
+        ctx.arc(w * 0.58 + rippleOffset * 0.2, h * 0.68 + rippleOffset * 0.1, 4, 0, Math.PI);
+        ctx.stroke();
+      }
+
+      // 6. Condensation Cloud
+      const cloudX = w * 0.65;
+      const cloudY = h * 0.24;
+      const cloudScale = isMini
+        ? 0.45
+        : (state.sunlight <= 5 ? 0.55 : (0.75 + (state.sunlight / 100) * 0.3));
+
+      ctx.save();
+      ctx.translate(cloudX, cloudY);
+      ctx.scale(cloudScale, cloudScale);
+
+      const cloudAlpha = state.sunlight <= 5 ? 0.35 : 0.96;
+      ctx.globalAlpha = cloudAlpha;
+
+      ctx.fillStyle = isFreezing ? '#dbeafe' : '#e2e8f0';
+      ctx.beginPath();
+      ctx.arc(-30, 8, 26, 0, Math.PI * 2);
+      ctx.arc(0, 10, 30, 0, Math.PI * 2);
+      ctx.arc(32, 8, 24, 0, Math.PI * 2);
+      ctx.arc(15, -15, 28, 0, Math.PI * 2);
+      ctx.arc(-15, -12, 25, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-26, 2, 22, 0, Math.PI * 2);
+      ctx.arc(0, 4, 26, 0, Math.PI * 2);
+      ctx.arc(26, 2, 20, 0, Math.PI * 2);
+      ctx.arc(12, -18, 24, 0, Math.PI * 2);
+      ctx.arc(-12, -15, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      ctx.globalAlpha = 1.0;
+
+      // 7. Evaporation Particles
+      if (state.sunlight > 5) {
+        const activeEvapCount = Math.round(vaporParticles.length * (state.sunlight / 100));
+
+        vaporParticles.slice(0, activeEvapCount).forEach(p => {
+          const px = w * (p.x + (1 - p.y) * 0.25);
+          const py = oceanTop - (1 - p.y) * (oceanTop - cloudY);
+
+          if (py > cloudY && px < w * 0.55) {
+            ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha * (state.sunlight / 100)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, isMini ? p.size * 0.6 : p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      // 8. Precipitation Particles
+      if (state.sunlight > 5) {
+        const activeRainCount = Math.round(rainParticles.length * (state.sunlight / 100));
+
+        rainParticles.slice(0, activeRainCount).forEach(p => {
+          const rx = w * (p.x + p.y * 0.05);
+          const ry = cloudY + 20 + p.y * (h * 0.55);
+
+          if (ry < h * 0.8) {
+            if (isFreezing) {
+              const drift = Math.sin(state.time * 2 + p.x * 10) * 6;
+              const sx = rx + drift;
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(sx, ry, isMini ? 1.5 : 2.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(186, 230, 253, 0.8)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.arc(sx, ry, isMini ? 1.5 : 2.5, 0, Math.PI * 2);
+              ctx.stroke();
+            } else {
+              ctx.strokeStyle = 'rgba(2, 132, 199, 0.65)';
+              ctx.lineWidth = isMini ? 1 : 1.5;
+              ctx.beginPath();
+              ctx.moveTo(rx, ry);
+              ctx.lineTo(rx - 2, ry + (isMini ? p.len * 0.5 : p.len));
+              ctx.stroke();
+            }
+          }
+        });
+      }
+
+      // 9. Educational Phase Badges on Canvas (sync cleanly with AI Guide focus — zero duplicate text!)
+      if (state.showLabels && !isMini) {
+        const activeSpTarget = (state.aiSpotlight && aiFocusAnim.opacity > 0.15) ? state.aiSpotlight.target : null;
+
+        function drawPill(text, x, y, dotColor, phaseKey) {
+          const isHighlighted = activeSpTarget === phaseKey;
+          const isDimmed = activeSpTarget && !isHighlighted;
+
+          ctx.save();
+          ctx.globalAlpha = isDimmed ? 0.38 : 1;
+          ctx.font = `${isHighlighted ? 700 : 600} 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif`;
+          const textWidth = ctx.measureText(text).width;
+          const pillW = textWidth + 24;
+          const pillH = 22;
+          const px = x;
+          const py = y;
+
+          ctx.shadowColor = isHighlighted ? 'rgba(29, 100, 232, 0.22)' : 'rgba(0, 0, 0, 0.06)';
+          ctx.shadowBlur = isHighlighted ? 14 : 8;
+          ctx.shadowOffsetY = 2;
+
+          ctx.fillStyle = isHighlighted ? '#ffffff' : 'rgba(255, 255, 255, 0.94)';
+          ctx.strokeStyle = isHighlighted ? dotColor : '#e2e8f0';
+          ctx.lineWidth = isHighlighted ? 1.8 : 1;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(px, py, pillW, pillH, 11);
+          } else {
+            const r = 11;
+            ctx.moveTo(px + r, py);
+            ctx.arcTo(px + pillW, py, px + pillW, py + pillH, r);
+            ctx.arcTo(px + pillW, py + pillH, px, py + pillH, r);
+            ctx.arcTo(px, py + pillH, px, py, r);
+            ctx.arcTo(px, py, px + pillW, py, r);
+            ctx.closePath();
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.shadowColor = 'transparent';
+
+          ctx.fillStyle = dotColor;
+          ctx.beginPath();
+          ctx.arc(px + 9, py + pillH / 2, isHighlighted ? 4 : 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(text, px + 18, py + 15);
+          ctx.restore();
+        }
+
+        drawPill('1. Evaporation', w * 0.08, oceanTop - 40, '#0284c7', 'evaporation');
+        drawPill('2. Condensation', cloudX - 50, cloudY - 42, '#1d64e8', 'cloud');
+        drawPill(isFreezing ? '3. Snowfall' : '3. Precipitation', w * 0.60, h * 0.50, '#2563eb', 'precipitation');
+        drawPill('4. Back to the sea', w * 0.52, h * 0.74, '#059669', 'runoff');
+      }
+
+      // 10. AI Co-Pilot Transparent Optical Focus Frame (100% see-through, zero dimming, zero extra text)
+      if (aiFocusAnim.opacity > 0.01 && !isMini) {
+        const op = aiFocusAnim.opacity;
+        const accent = aiFocusAnim.activeColor || '#1d64e8';
+        const fxW = Math.max(78, Math.min(w * 0.44, w * aiFocusAnim.nw));
+        const fxH = Math.max(62, Math.min(h * 0.42, h * aiFocusAnim.nh));
+        const fxX = Math.max(10, Math.min(w - fxW - 10, w * aiFocusAnim.nx - fxW / 2));
+        const fxY = Math.max(10, Math.min(h - fxH - 10, h * aiFocusAnim.ny - fxH / 2));
+        const rad = 16;
+
+        ctx.save();
+        ctx.globalAlpha = op;
+
+        // A. Ultra-subtle transparent glass perimeter (100% clear center — never darkens or clouds the artwork)
+        ctx.beginPath();
+        ctx.roundRect(fxX, fxY, fxW, fxH, rad);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fill();
+
+        // Whisper-thin frosted hairline
+        ctx.beginPath();
+        ctx.roundRect(fxX, fxY, fxW, fxH, rad);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        // B. Single silky travelling luminous rim sheen (glides smoothly along the transparent edge)
+        const glintAngle = (state.time * 0.85) % (Math.PI * 2);
+        const gx1 = fxX + fxW * 0.5 + Math.cos(glintAngle) * fxW * 0.72;
+        const gy1 = fxY + fxH * 0.5 + Math.sin(glintAngle) * fxH * 0.72;
+        const gx2 = fxX + fxW * 0.5 - Math.cos(glintAngle) * fxW * 0.72;
+        const gy2 = fxY + fxH * 0.5 - Math.sin(glintAngle) * fxH * 0.72;
+        const rimGrad = ctx.createLinearGradient(gx1, gy1, gx2, gy2);
+        rimGrad.addColorStop(0, accent);
+        rimGrad.addColorStop(0.24, 'rgba(255, 255, 255, 0.88)');
+        rimGrad.addColorStop(0.50, 'rgba(255, 255, 255, 0.0)');
+        rimGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+        ctx.beginPath();
+        ctx.roundRect(fxX, fxY, fxW, fxH, rad);
+        ctx.strokeStyle = rimGrad;
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+
+        // C. Four minimal precision optical corner brackets (single crisp settle, rock-steady — zero pulsing)
+        const pad = aiFocusAnim.settle * 8;
+        const bx1 = fxX - pad;
+        const by1 = fxY - pad;
+        const bx2 = fxX + fxW + pad;
+        const by2 = fxY + fxH + pad;
+        const arm = 12;
+        const cr = 10;
+
+        function strokeCorners(color, lw) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lw;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(bx1, by1 + arm);
+          ctx.lineTo(bx1, by1 + cr);
+          ctx.quadraticCurveTo(bx1, by1, bx1 + cr, by1);
+          ctx.lineTo(bx1 + arm, by1);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(bx2 - arm, by1);
+          ctx.lineTo(bx2 - cr, by1);
+          ctx.quadraticCurveTo(bx2, by1, bx2, by1 + cr);
+          ctx.lineTo(bx2, by1 + arm);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(bx1, by2 - arm);
+          ctx.lineTo(bx1, by2 - cr);
+          ctx.quadraticCurveTo(bx1, by2, bx1 + cr, by2);
+          ctx.lineTo(bx1 + arm, by2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(bx2 - arm, by2);
+          ctx.lineTo(bx2 - cr, by2);
+          ctx.quadraticCurveTo(bx2, by2, bx2, by2 - cr);
+          ctx.lineTo(bx2, by2 - arm);
+          ctx.stroke();
+        }
+
+        strokeCorners('rgba(255, 255, 255, 0.85)', 3.8);
+        strokeCorners(accent, 2.0);
+        ctx.restore();
+      }
+    }
+
+    // Animation Loop
+    function animate() {
+      state.time += 0.03;
+      updatePhysics();
+
+      // Smoothly interpolate Cinema Focus Frame position, size, settle lock-in, and opacity
+      if (state.aiSpotlight) {
+        const sp = state.aiSpotlight;
+        const tInfo = CANVAS_TARGETS[sp.target] || CANVAS_TARGETS.cloud;
+        if (aiFocusAnim.lastTarget !== sp.target) {
+          aiFocusAnim.lastTarget = sp.target;
+          aiFocusAnim.settle = 1;
+          if (aiFocusAnim.opacity < 0.05) {
+            aiFocusAnim.nx = tInfo.nx;
+            aiFocusAnim.ny = tInfo.ny;
+            aiFocusAnim.nw = tInfo.nw || 0.30;
+            aiFocusAnim.nh = tInfo.nh || 0.28;
+          }
+        }
+        aiFocusAnim.activeColor = tInfo.color || '#1d64e8';
+        aiFocusAnim.activeLabel = sp.label || tInfo.label;
+        aiFocusAnim.activeSub = sp.sub || tInfo.sub || '';
+        aiFocusAnim.opacity += (1 - aiFocusAnim.opacity) * 0.14;
+        aiFocusAnim.nx += (tInfo.nx - aiFocusAnim.nx) * 0.14;
+        aiFocusAnim.ny += (tInfo.ny - aiFocusAnim.ny) * 0.14;
+        aiFocusAnim.nw += ((tInfo.nw || 0.30) - aiFocusAnim.nw) * 0.14;
+        aiFocusAnim.nh += ((tInfo.nh || 0.28) - aiFocusAnim.nh) * 0.14;
+        aiFocusAnim.settle *= 0.84;
+        if (aiFocusAnim.settle < 0.01) aiFocusAnim.settle = 0;
+      } else {
+        aiFocusAnim.opacity += (0 - aiFocusAnim.opacity) * 0.16;
+        if (aiFocusAnim.opacity < 0.01) {
+          aiFocusAnim.opacity = 0;
+          aiFocusAnim.lastTarget = null;
+        }
+      }
+
+      if (desktopCanvas && desktopCanvas.offsetParent !== null) renderSimulation(desktopCanvas, false);
+      if (mobileCanvas && mobileCanvas.offsetParent !== null) renderSimulation(mobileCanvas, false);
+      if (drawerCanvas && drawerCanvas.offsetParent !== null) renderSimulation(drawerCanvas, false);
+      if (pillCanvas && pillCanvas.offsetParent !== null) renderSimulation(pillCanvas, true);
+
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // BUILT-IN AI GUIDE & EXTERNAL AGENT SDK (window.ZawveeAgent + postMessage)
+    // =========================================================================
+    (function initAgentSystem() {
+      const cursorEl = document.getElementById('aiVirtualCursor');
+      const cursorTagEl = document.getElementById('aiCursorTag');
+
+      const aiButtons = [
+        document.getElementById('desktopAiBtn'),
+        document.getElementById('mobileAiBtn'),
+        document.getElementById('drawerAiBtn')
+      ].filter(Boolean);
+
+      let cursorX = window.innerWidth / 2;
+      let cursorY = window.innerHeight / 2;
+      let tourActive = false;
+      let activeAnimRaf = null;
+      let stepTimer = null;
+      let cueTimers = [];
+      let isAgentAnimating = false;
+      let studentReactionTimer = null;
+
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.getVoices(); } catch (e) {}
+      }
+
+      function pickTeacherVoice() {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+        const en = voices.filter(v => /^en[-_]/i.test(v.lang || ''));
+        const preferred = [/Ava/i, /Samantha/i, /Allison/i, /Google US English/i, /Microsoft Aria/i, /Microsoft Jenny/i, /Natural/i, /Karen/i, /Daniel/i];
+        for (const rx of preferred) {
+          const hit = en.find(v => rx.test(v.name || '') && !/compact/i.test(v.name || ''));
+          if (hit) return hit;
+        }
+        return en.find(v => !/compact/i.test(v.name || '')) || en[0] || voices[0];
+      }
+
+      // Natural classroom teacher script spoken continuously in one steady human breath
+      const TEACHER_SCRIPT = "Look at how sunlight and air temperature work together to power Earth's water cycle. Right now, warm sunshine heats the ocean surface and sends invisible water vapor floating upward into the clouds. Watch what happens when I turn sunlight all the way up. Stronger heat speeds up evaporation, packing the cloud with moisture so steady rain falls onto the peaks. Now keep your eyes on the sky as I cool the air below freezing. Those raindrops crystallize into drifting snowflakes that coat the mountain in snow. And when warm sunlight returns, melting snow and rain flow cleanly down the slopes back into the sea, keeping the cycle turning endlessly. Try moving a slider yourself to see what changes!";
+
+      // Structured Schema & Autonomous Walkthrough Playbook
+      const AGENT_SCHEMA = {
+        interactiveId: 'water-cycle-v3',
+        title: 'Water cycle & hydrologic dynamics',
+        description: 'Interactive simulation demonstrating how solar energy and atmospheric temperature govern evaporation, cloud condensation, rain vs snow precipitation, and surface runoff.',
+        controls: [
+          {
+            id: 'sunlight',
+            label: 'Sunlight intensity',
+            type: 'slider',
+            min: 0,
+            max: 100,
+            step: 1,
+            unit: '%',
+            effect: 'Controls solar thermal heat driving ocean evaporation and cloud growth.'
+          },
+          {
+            id: 'temperature',
+            label: 'Atmospheric temperature',
+            type: 'slider',
+            min: -5,
+            max: 45,
+            step: 1,
+            unit: '°C',
+            effect: 'Controls air temperature; at or below 2°C, liquid rain crystallizes into snow.'
+          },
+          {
+            id: 'showLabels',
+            label: 'Phase labels',
+            type: 'toggle',
+            effect: 'Shows or hides numbered hydrologic phase pills on the canvas.'
+          }
+        ],
+        targets: Object.keys(CANVAS_TARGETS),
+        walkthrough: [
+          { phrase: 'warm sunshine heats', control: 'sunlight', value: 65, tempValue: 22, spotlight: { target: 'evaporation', label: 'Rising water vapor', sub: 'Sunlight turns ocean water into gas' }, cursorLabel: 'Evaporation' },
+          { phrase: 'turn sunlight all the way up', control: 'sunlight', value: 100, spotlight: { target: 'cloud', label: 'Dense rain cloud', sub: 'Faster evaporation packs moisture high' }, cursorLabel: 'Full sunlight' },
+          { phrase: 'cool the air below freezing', control: 'temperature', value: -3, spotlight: { target: 'precipitation', label: 'Snowflakes (-3°C)', sub: 'Below 2°C droplets freeze into snow' }, cursorLabel: 'Freezing air' },
+          { phrase: 'when warm sunlight returns', control: 'sunlight', value: 80, tempValue: 24, spotlight: { target: 'runoff', label: 'Mountain runoff', sub: 'Meltwater streams return to the sea' }, cursorLabel: 'Warm runoff' }
+        ]
+      };
+
+      // Find currently visible stage & controls (Desktop vs Mobile vs Drawer)
+      function getActiveViewElements() {
+        if (drawerOverlay && drawerOverlay.classList.contains('active')) {
+          return {
+            stage: document.getElementById('drawerStage'),
+            canvas: drawerCanvas,
+            sunSlider: drawerSunSlider,
+            tempSlider: drawerTempSlider,
+            sunRow: document.getElementById('drawerSunRow'),
+            tempRow: document.getElementById('drawerTempRow')
+          };
+        }
+        if (mobileCanvas && mobileCanvas.offsetParent !== null) {
+          return {
+            stage: document.getElementById('mobileStage'),
+            canvas: mobileCanvas,
+            sunSlider: mobileSunSlider,
+            tempSlider: mobileTempSlider,
+            sunRow: document.getElementById('mobileSunRow'),
+            tempRow: document.getElementById('mobileTempRow')
+          };
+        }
+        return {
+          stage: document.getElementById('desktopStage'),
+          canvas: desktopCanvas,
+          sunSlider: desktopSunSlider,
+          tempSlider: desktopTempSlider,
+          sunRow: document.getElementById('desktopSunRow'),
+          tempRow: document.getElementById('desktopTempRow')
+        };
+      }
+
+      // Compute exact screen pixel position of a slider's thumb
+      function getSliderThumbPos(sliderEl) {
+        if (!sliderEl) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const rect = sliderEl.getBoundingClientRect();
+        const min = parseFloat(sliderEl.min) || 0;
+        const max = parseFloat(sliderEl.max) || 100;
+        const val = parseFloat(sliderEl.value) || 0;
+        const ratio = Math.max(0, Math.min(1, (val - min) / (max - min)));
+        const x = rect.left + 12 + ratio * Math.max(0, rect.width - 24);
+        const y = rect.top + rect.height / 2;
+        return { x, y };
+      }
+
+      // Compute screen pixel position of a named semantic target on the active canvas
+      function getCanvasTargetPos(targetName) {
+        const { canvas } = getActiveViewElements();
+        if (!canvas) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        const rect = canvas.getBoundingClientRect();
+        const info = CANVAS_TARGETS[targetName] || CANVAS_TARGETS.cloud;
+        return {
+          x: rect.left + rect.width * info.nx,
+          y: rect.top + rect.height * info.ny
+        };
+      }
+
+      function setCursorPos(x, y, label) {
+        cursorX = x;
+        cursorY = y;
+        if (cursorEl) {
+          cursorEl.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+        }
+        if (label && cursorTagEl) {
+          cursorTagEl.textContent = label;
+        }
+      }
+
+      // Smoothly glide the virtual cursor from its current position to (targetX, targetY)
+      function glideCursorTo(targetX, targetY, durationMs = 550, label = '') {
+        return new Promise(resolve => {
+          if (!cursorEl) return resolve();
+          cursorEl.classList.add('visible');
+          if (label && cursorTagEl) cursorTagEl.textContent = label;
+
+          const startX = cursorX;
+          const startY = cursorY;
+          const startTime = performance.now();
+
+          function step(now) {
+            const t = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+            // Cubic ease-in-out
+            const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const cx = startX + (targetX - startX) * ease;
+            const cy = startY + (targetY - startY) * ease;
+            setCursorPos(cx, cy);
+            if (t < 1) {
+              activeAnimRaf = requestAnimationFrame(step);
+            } else {
+              resolve();
+            }
+          }
+          activeAnimRaf = requestAnimationFrame(step);
+        });
+      }
+
+      function clearRowHighlights() {
+        document.querySelectorAll('.slider-row.ai-controlling').forEach(el => {
+          el.classList.remove('ai-controlling');
+        });
+        if (cursorEl) cursorEl.classList.remove('dragging');
+      }
+
+      // Smoothly animate a slider while moving the virtual cursor in lockstep with the thumb
+      function animateSliderControl(controlName, targetVal, durationMs = 1800, cursorLabel = '') {
+        return new Promise(async resolve => {
+          const views = getActiveViewElements();
+          const isSun = controlName === 'sunlight';
+          const sliderEl = isSun ? views.sunSlider : views.tempSlider;
+          const rowEl = isSun ? views.sunRow : views.tempRow;
+
+          clearRowHighlights();
+          if (rowEl) rowEl.classList.add('ai-controlling');
+
+          // 1. Glide cursor to the slider's current thumb position
+          const initialThumb = getSliderThumbPos(sliderEl);
+          await glideCursorTo(initialThumb.x, initialThumb.y, 480, cursorLabel || (isSun ? 'Adjusting sunlight' : 'Adjusting temperature'));
+
+          if (cursorEl) cursorEl.classList.add('dragging');
+          isAgentAnimating = true;
+
+          const startVal = isSun ? state.sunlight : state.temperature;
+          const startTime = performance.now();
+
+          function dragFrame(now) {
+            if (!tourActive && isAgentAnimating === false) {
+              clearRowHighlights();
+              return resolve();
+            }
+            const t = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+            const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            const curr = startVal + (targetVal - startVal) * ease;
+
+            if (isSun) {
+              state.sunlight = curr;
+            } else {
+              state.temperature = curr;
+            }
+            syncControls();
+
+            const thumbPos = getSliderThumbPos(sliderEl);
+            setCursorPos(thumbPos.x, thumbPos.y, isSun ? 'Sunshine: ' + sunWord(curr) : 'Air: ' + airWord(curr));
+
+            if (t < 1) {
+              activeAnimRaf = requestAnimationFrame(dragFrame);
+            } else {
+              if (cursorEl) cursorEl.classList.remove('dragging');
+              setTimeout(() => {
+                if (rowEl) rowEl.classList.remove('ai-controlling');
+              }, 350);
+              isAgentAnimating = false;
+              resolve();
+            }
+          }
+
+          activeAnimRaf = requestAnimationFrame(dragFrame);
+        });
+      }
+
+      function clearCueTimers() {
+        cueTimers.forEach(t => clearTimeout(t));
+        cueTimers = [];
+      }
+
+      // Speak full warm teacher narrative in one unbroken breath with boundary + fallback cue sync
+      function speakSingleUtterance(text, cues = []) {
+        return new Promise(resolve => {
+          const totalChars = Math.max(1, text.length);
+          const wordCount = text.split(/\s+/).length;
+          const approxTotalMs = Math.max(4500, wordCount * 395);
+
+          const parsedCues = cues.map(c => {
+            const idx = c.phrase ? text.indexOf(c.phrase) : -1;
+            const atChar = idx >= 0 ? idx : 0;
+            const fallbackMs = Math.round((atChar / totalChars) * approxTotalMs);
+            return { ...c, atChar, fallbackMs, fired: false };
+          });
+
+          function fireCue(c) {
+            if (!tourActive || c.fired) return;
+            c.fired = true;
+            if (c.run) c.run();
+          }
+
+          if (!('speechSynthesis' in window)) {
+            parsedCues.forEach(c => cueTimers.push(setTimeout(() => fireCue(c), c.fallbackMs)));
+            stepTimer = setTimeout(resolve, approxTotalMs);
+            return;
+          }
+
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 0.96;
+            utter.pitch = 1.0;
+            const preferred = pickTeacherVoice();
+            if (preferred) utter.voice = preferred;
+
+            let settled = false;
+            let speechStarted = false;
+            const finish = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(fallbackEndTimer);
+              clearCueTimers();
+              resolve();
+            };
+
+            utter.onstart = () => { speechStarted = true; };
+            utter.onboundary = e => {
+              speechStarted = true;
+              if (!tourActive || !e || typeof e.charIndex !== 'number') return;
+              parsedCues.forEach(c => {
+                if (!c.fired && e.charIndex >= c.atChar) fireCue(c);
+              });
+            };
+
+            parsedCues.forEach(c => cueTimers.push(setTimeout(() => fireCue(c), c.fallbackMs)));
+
+            utter.onend = () => { if (speechStarted) finish(); };
+            utter.onerror = () => { /* Fallback visual cue timers complete tour gracefully */ };
+            const fallbackEndTimer = setTimeout(finish, approxTotalMs + 3500);
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      function updateAiButtonsUI() {
+        document.body.classList.toggle('ai-tour-running', tourActive);
+        aiButtons.forEach(btn => {
+          btn.classList.toggle('ai-active', tourActive);
+          const labelSpan = btn.querySelector('.ai-btn-label');
+          if (labelSpan) {
+            labelSpan.textContent = tourActive ? 'Stop AI' : 'Let AI explain';
+          }
+        });
+      }
+
+      async function triggerCueStep(step) {
+        if (!tourActive) return;
+        if (step.spotlight) state.aiSpotlight = step.spotlight;
+        if (typeof step.tempValue === 'number' && step.control !== 'temperature') {
+          await animateSliderControl('temperature', step.tempValue, 650, 'Warming air');
+        }
+        if (step.control && typeof step.value === 'number' && tourActive) {
+          await animateSliderControl(step.control, step.value, 1150, step.cursorLabel);
+        }
+        if (step.spotlight && tourActive) {
+          // Gracefully fade out virtual pointer once slider finishes so the Cinema Focus Frame shines cleanly without overlap
+          if (cursorEl) cursorEl.classList.remove('visible', 'dragging');
+        }
+      }
+
+      async function startTour() {
+        stopTour(true);
+        tourActive = true;
+        updateAiButtonsUI();
+        notifyParent('AGENT_TOUR_STARTED', { interactiveId: 'water-cycle-v3', state: getStateSnapshot() });
+        // Starts the recorded voice inside this tap, then walks the lab in step with it.
+        if (window.ZawveeLabTour) await window.ZawveeLabTour.run();
+        if (tourActive) stopTour();
+      }
+
+      function stopTour(silent = false) {
+        tourActive = false;
+        isAgentAnimating = false;
+        if (activeAnimRaf) cancelAnimationFrame(activeAnimRaf);
+        if (stepTimer) clearTimeout(stepTimer);
+        clearCueTimers();
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        state.aiSpotlight = null;
+        if (window.ZawveeLabTour) window.ZawveeLabTour.stop();
+        clearRowHighlights();
+        if (cursorEl) cursorEl.classList.remove('visible', 'dragging');
+        updateAiButtonsUI();
+        if (!silent) {
+          notifyParent('AGENT_TOUR_STOPPED', { interactiveId: 'water-cycle-v3', state: getStateSnapshot() });
+        }
+      }
+
+      function toggleTour() {
+        if (tourActive) stopTour();
+        else startTour();
+      }
+
+      // Wire UI Buttons
+      aiButtons.forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleTour();
+        });
+      });
+
+      // Snapshot of current simulation state for external agents
+      function getStateSnapshot() {
+        const rates = getRates();
+        return {
+          sunlight: Math.round(state.sunlight),
+          temperature: Math.round(state.temperature),
+          showLabels: state.showLabels,
+          evaporationMmPerHr: rates.evap,
+          precipitationMmPerHr: rates.precip,
+          runoffMmPerHr: rates.runoff,
+          phase: rates.phase,
+          takeaway: getTakeawayString()
+        };
+      }
+
+      function notifyParent(type, payload) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type, ...payload }, '*');
+          }
+        } catch (e) {}
+      }
+
+      // Reactive commentary when student manually adjusts a slider
+      function handleStudentInput(controlName, newValue) {
+        if (isAgentAnimating) return;
+
+        const snapshot = getStateSnapshot();
+        notifyParent('STUDENT_CHANGED_STATE', {
+          interactiveId: 'water-cycle-v3',
+          control: controlName,
+          value: Math.round(newValue),
+          state: snapshot
+        });
+
+        if (tourActive) {
+          if (cursorEl) cursorEl.classList.remove('visible');
+          if (controlName === 'sunlight') {
+            if (newValue <= 5) state.aiSpotlight = { target: 'ocean', label: 'Evaporation halted' };
+            else if (newValue >= 80) state.aiSpotlight = { target: 'evaporation', label: 'Fast evaporation' };
+            else state.aiSpotlight = { target: 'cloud', label: 'Cloud forming' };
+          } else if (controlName === 'temperature') {
+            state.aiSpotlight = { target: 'precipitation', label: newValue <= 2 ? 'Snowfall' : 'Rainfall' };
+          }
+          clearTimeout(studentReactionTimer);
+
+        }
+      }
+
+      // Expose Global Agent SDK (window.ZawveeAgent)
+      window.ZawveeAgent = {
+        getSchema: () => AGENT_SCHEMA,
+        getState: getStateSnapshot,
+        startTour,
+        stopTour,
+        toggleTour,
+        moveSlider: async (control, value, options = {}) => {
+          if (options.speech) speakSingleUtterance(options.speech);
+          if (options.spotlight) state.aiSpotlight = options.spotlight;
+          await animateSliderControl(control, Number(value), options.duration || 1400, options.cursorLabel || '');
+          const snap = getStateSnapshot();
+          notifyParent('AGENT_ACTION_COMPLETE', { action: 'moveSlider', control, value, state: snap });
+          return snap;
+        },
+        pointAt: async (target, label, speech) => {
+          if (cursorEl) cursorEl.classList.remove('visible', 'dragging');
+          const tInfo = CANVAS_TARGETS[target];
+          state.aiSpotlight = {
+            target,
+            label: label || (tInfo && tInfo.label) || target,
+            sub: (tInfo && tInfo.sub) || ''
+          };
+          if (speech) await speakSingleUtterance(speech);
+          return getStateSnapshot();
+        },
+        speak: (speech) => speakSingleUtterance(speech),
+        // For the recorded tour: move the guide's cursor, find a slider thumb or a part of the scene, hide the cursor.
+        glideTo: (x, y, ms, label) => glideCursorTo(x, y, ms, label),
+        thumb: control => getSliderThumbPos(control === 'sunlight' ? getActiveViewElements().sunSlider : getActiveViewElements().tempSlider),
+        targetPoint: name => getCanvasTargetPos(name),
+        hideCursor: () => { if (cursorEl) cursorEl.classList.remove('visible', 'dragging'); },
+        isRunning: () => tourActive,
+        onStudentInput: handleStudentInput
+      };
+
+      // Listen for External postMessage RPC Commands from Parent Iframe / LMS / AI Tutor
+      window.addEventListener('message', async (event) => {
+        const msg = event.data;
+        if (!msg || typeof msg !== 'object') return;
+
+        if (msg.type === 'AGENT_GET_SCHEMA' || (msg.type === 'AGENT_ACTION' && msg.action === 'getSchema')) {
+          notifyParent('AGENT_SCHEMA', {
+            interactiveId: 'water-cycle-v3',
+            schema: AGENT_SCHEMA,
+            state: getStateSnapshot()
+          });
+        } else if (msg.type === 'AGENT_GET_STATE' || (msg.type === 'AGENT_ACTION' && msg.action === 'getState')) {
+          notifyParent('AGENT_STATE', {
+            interactiveId: 'water-cycle-v3',
+            state: getStateSnapshot()
+          });
+        } else if (msg.type === 'AGENT_ACTION') {
+          if (msg.action === 'startTour') {
+            startTour();
+          } else if (msg.action === 'stopTour') {
+            stopTour();
+          } else if (msg.action === 'toggleTour') {
+            toggleTour();
+          } else if (msg.action === 'moveSlider' && msg.control !== undefined && msg.value !== undefined) {
+            await window.ZawveeAgent.moveSlider(msg.control, msg.value, msg);
+          } else if (msg.action === 'pointAt' && msg.target) {
+            await window.ZawveeAgent.pointAt(msg.target, msg.label, msg.speech);
+          } else if (msg.action === 'speak' && msg.speech) {
+            await window.ZawveeAgent.speak(msg.speech);
+          }
+        }
+      });
+
+      // Auto-start AI Guide if ?ai=1 or ?tour=1 is passed in URL
+      if (urlParams.get('ai') === '1' || urlParams.get('tour') === '1') {
+        setTimeout(() => startTour(), 650);
+      }
+
+      // Announce readiness to parent frame
+      setTimeout(() => {
+        notifyParent('AGENT_READY', {
+          interactiveId: 'water-cycle-v3',
+          schema: AGENT_SCHEMA,
+          state: getStateSnapshot()
+        });
+      }, 300);
+    })();
+
+    // Bulletproof Initialization
+    let initialized = false;
+    function initSim() {
+      if (initialized) return;
+      initialized = true;
+      syncControls();
+      requestAnimationFrame(animate);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSim);
+    } else {
+      initSim();
+    }
+    setTimeout(initSim, 80);
+    setTimeout(initSim, 250);
+  </script>
+
+  <!-- Zawvee Clean Immersion & Responsive View System -->
+  <style id="zawvee-responsive-view-styles">
+    .top-header,
+    .view-switcher,
+    .section-title,
+    .section-label,
+    .section-badge,
+    .mode-label,
+    .mode-header,
+    .specs-bar,
+    .page-intro,
+    .audience-switcher,
+    .showcase-footer-toggle {
+      display: none !important;
+    }
+
+    body.in-iframe .zawvee-return-btn,
+    body.in-iframe .zawvee-mobile-top-bar,
+    html.in-iframe .zawvee-return-btn,
+    html.in-iframe .zawvee-mobile-top-bar {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
+      max-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    body:not(.showcase-active) .drawer-overlay,
+    body:not(.showcase-active) #drawerOverlay,
+    body:not(.showcase-active) .mobile-drawer,
+    body:not(.showcase-active) #mobileDrawer {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    @media (min-width: 769px) {
+      .pill-section,
+      .chat-pill-card,
+      .pill-icon-box,
+      #sectionPill,
+      #section-pill,
+      #viewPill,
+      .mobile-section,
+      .mobile-phone-frame,
+      #sectionMobile,
+      #section-mobile,
+      .zawvee-mobile-top-bar {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        height: 0 !important;
+        max-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      html, body {
+        height: 100% !important;
+        min-height: 100vh !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+      }
+      .showcase-container,
+      main {
+        width: 100% !important;
+        max-width: 920px !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+      }
+      .desktop-section {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+      }
+      .desktop-card {
+        margin: 0 auto !important;
+        width: 100% !important;
+        max-width: 880px !important;
+        height: 490px !important;
+        box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.12) !important;
+        border-radius: 24px !important;
+        border: 1px solid #e2e8f0 !important;
+        background: #ffffff !important;
+        display: grid !important;
+        grid-template-columns: 370px 1fr !important;
+        overflow: hidden !important;
+      }
+      .desktop-card .math-panel {
+        width: 370px !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .desktop-card .stage-panel {
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .zawvee-return-btn {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 99999;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #334155;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .zawvee-return-btn:hover {
+        background: #ffffff;
+        color: #0f172a;
+        transform: scale(1.06);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        border-color: #475569;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pill-section,
+      .chat-pill-card,
+      .pill-icon-box,
+      .desktop-section,
+      .desktop-card,
+      .zawvee-return-btn {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        height: 0 !important;
+        max-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+      }
+
+      .showcase-container,
+      .showcase-grid-top,
+      .mobile-section,
+      main {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        overflow: hidden !important;
+      }
+
+      .mobile-phone-frame {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        position: relative !important;
+      }
+
+      .zawvee-mobile-top-bar {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        width: 100% !important;
+        padding: 0 16px !important;
+        background: #ffffff !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-shrink: 0 !important;
+        z-index: 20 !important;
+      }
+      .zawvee-mobile-title-wrap {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        min-width: 0 !important;
+        flex: 1 !important;
+      }
+      .zawvee-mobile-dot {
+        width: 7px !important;
+        height: 7px !important;
+        border-radius: 50% !important;
+        background: #0071e3 !important;
+        flex-shrink: 0 !important;
+      }
+      .zawvee-mobile-title {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        color: #0f172a !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .zawvee-mobile-close-btn {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 50% !important;
+        background: #ffffff !important;
+        border: 1px solid rgba(15, 23, 42, 0.13) !important;
+        color: #334155 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        flex-shrink: 0 !important;
+      }
+
+      .phone-stage {
+        width: 100% !important;
+        height: clamp(210px, 38vh, 320px) !important;
+        min-height: 200px !important;
+        max-height: 330px !important;
+        position: relative !important;
+        flex-shrink: 0 !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+        overflow: hidden !important;
+      }
+
+      .phone-controls {
+        width: 100% !important;
+        flex: 1 !important;
+        height: auto !important;
+        padding: 12px 18px 24px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        overflow-y: auto !important;
+      }
+    }
+  </style>
+
+  <!-- Desktop Floating Close Button -->
+  <a href="/" class="zawvee-return-btn" id="zawveeReturnBtn" title="Back to Zawvee Discovery Hub" aria-label="Close and return to dashboard">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </a>
+
+  <script>
+    (function() {
+      var isInIframe = (function() {
+        try { return window.self !== window.top; } catch (e) { return true; }
+      })();
+
+      if (isInIframe) {
+        // On the website the lab fills the screen in a frame: it keeps its own top bar and close button (no in-iframe).
+      }
+
+      function handleCloseNavigation(e) {
+        if (e) {
+          try { e.preventDefault(); } catch (err) {}
+          try { e.stopPropagation(); } catch (err) {}
+        }
+        if (isInIframe) {
+          try { window.parent.postMessage({ type: 'close-preview-modal' }, '*'); return; } catch (err) {}
+        }
+        try { window.close(); } catch (err) {}
+        if (window.history && window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+          try {
+            window.history.back();
+            setTimeout(function() { window.location.href = '/'; }, 250);
+            return;
+          } catch (err) {}
+        }
+        window.location.href = '/';
+      }
+
+      var returnBtn = document.getElementById('zawveeReturnBtn');
+      if (returnBtn) returnBtn.addEventListener('click', handleCloseNavigation);
+
+      window.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') handleCloseNavigation(e);
+      });
+
+      // The website shows this lab full screen in a frame, so the phone layout keeps its own top bar and close button.
+      function injectMobileTopBar() {
+        var frame = document.querySelector('.mobile-phone-frame');
+        if (!frame || frame.querySelector('.zawvee-mobile-top-bar')) return;
+
+        var topBar = document.createElement('div');
+        topBar.className = 'zawvee-mobile-top-bar';
+        topBar.innerHTML = `
+          <div class="zawvee-mobile-title-wrap">
+            <span class="zawvee-mobile-dot"></span>
+            <span class="zawvee-mobile-title">Water cycle</span>
+          </div>
+          <button type="button" class="zawvee-mobile-close-btn" id="zawveeMobileCloseBtn" aria-label="Close interactive">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        `;
+        frame.insertBefore(topBar, frame.firstChild);
+        var closeBtn = topBar.querySelector('#zawveeMobileCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', handleCloseNavigation);
+      }
+
+      if (window.innerWidth <= 768) injectMobileTopBar();
+      window.addEventListener('resize', function() {
+        if (window.innerWidth <= 768) injectMobileTopBar();
+      });
+    })();
+  </script>
+  <script id="zawvee-ai-audio-guard">
+    (function() {
+      function haltAiNarration() {
+        try {
+          if (window.ZawveeAgent && typeof window.ZawveeAgent.stopTour === 'function') {
+            window.ZawveeAgent.stopTour(true);
+          }
+        } catch (e) {}
+        try {
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window && window.parent.speechSynthesis) {
+            window.parent.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+      window.addEventListener('pagehide', haltAiNarration);
+      window.addEventListener('beforeunload', haltAiNarration);
+      window.addEventListener('pagehide', haltAiNarration);
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) haltAiNarration();
+      });
+      window.addEventListener('message', function(ev) {
+        if (ev && ev.data && (ev.data.type === 'STOP_AI_GUIDE' || ev.data.type === 'close-preview-modal')) {
+          haltAiNarration();
+        }
+      });
+      document.addEventListener('click', function(ev) {
+        var t = ev && ev.target && ev.target.closest ? ev.target.closest('#zawveeReturnBtn, #zawveeMobileCloseBtn, .zawvee-return-btn, .zawvee-close-btn') : null;
+        if (t) haltAiNarration();
+      }, true);
+      window.addEventListener('keydown', function(ev) {
+        if (ev && ev.key === 'Escape') haltAiNarration();
+      }, true);
+    })();
+  </script>
+<style id="zawvee-unified-polish">
+  /* 1. Single Unified Font System across ALL 99 interactives (SF Pro on Apple, Inter on Windows/Android) */
+  html, body, button, input, select, textarea {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif !important;
+  }
+  .control-val, .var-val, .pill-subtitle, .formula-sub, .section-badge, code, kbd {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace !important;
+  }
+  /* Calm consistent Apple headings */
+  .hero-eq, .hero-eq .accent-color, .hero-title, .simple-title {
+    color: #0f172a !important;
+  }
+  /* 2. Unified Apple Slider Standard (36px touch target, sleek 6px rounded track, centered 22px thumb w/ white ring) */
+  input[type="range"],
+  .phone-controls input[type="range"],
+  .mobile-phone-frame .phone-controls input[type="range"],
+  .drawer-controls input[type="range"],
+  .math-panel input[type="range"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    height: 36px !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    touch-action: none !important;
+    cursor: pointer !important;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.11) !important;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.11) !important;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 22px !important;
+    height: 22px !important;
+    margin-top: -8px !important;
+    border-radius: 50% !important;
+    border: 2.5px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22) !important;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    border: 2.5px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22) !important;
+  }
+  /* Horizontal slider-row flex fix: NEVER overflow right edge of mobile viewport */
+  .slider-row {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+  .slider-row input[type="range"],
+  .phone-controls .slider-row input[type="range"],
+  .mobile-phone-frame .phone-controls .slider-row input[type="range"] {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    flex-shrink: 1 !important;
+    height: 36px !important;
+    margin: 0 !important;
+  }
+  /* 3. Zero thick colored left-border stripes on takeaway / callout boxes */
+  .takeaway-card, .takeaway-box, .insight-card, .info-box {
+    border-left-width: 1px !important;
+    border-radius: 14px !important;
+  }
+  /* 4. Unified Standalone Mobile Top Bar (strictly standalone mobile only; NEVER in iframes, desktop, or Admin previews) */
+  .zawvee-mobile-top-bar {
+    display: none !important;
+  }
+  body.in-iframe .zawvee-mobile-top-bar,
+  html.in-iframe .zawvee-mobile-top-bar,
+  html.admin-view-pill .zawvee-mobile-top-bar,
+  html.admin-view-drawer .zawvee-mobile-top-bar,
+  html.admin-view-all .zawvee-mobile-top-bar,
+  html.admin-showcase .zawvee-mobile-top-bar,
+  body.in-iframe .zawvee-close-btn,
+  html.in-iframe .zawvee-close-btn {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+  /* 5. Unified Balanced Top-Anchored Mobile Layout (identical framing & stage height across ALL 99 models) */
+  @media (max-width: 768px) {
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase),
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) body {
+      padding: 0 !important;
+      margin: 0 !important;
+      background: #ffffff !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      justify-content: flex-start !important;
+      align-items: stretch !important;
+      overflow: hidden !important;
+    }
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    /* Show unified 44px top bar on standalone mobile (!in-iframe) and hide any duplicate stage close button */
+    html:not(.in-iframe):not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) body:not(.in-iframe) .zawvee-mobile-top-bar {
+      display: flex !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      max-height: 44px !important;
+      width: 100% !important;
+      padding: 0 16px !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+      z-index: 30 !important;
+    }
+    .zawvee-mobile-title-wrap {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      min-width: 0 !important;
+      flex: 1 !important;
+    }
+    .zawvee-mobile-dot {
+      width: 7px !important;
+      height: 7px !important;
+      border-radius: 50% !important;
+      background: #0071e3 !important;
+      flex-shrink: 0 !important;
+    }
+    .zawvee-mobile-title {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      color: #0f172a !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      line-height: 1.2 !important;
+    }
+    .zawvee-mobile-close-btn {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 50% !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.13) !important;
+      color: #334155 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+      padding: 0 !important;
+    }
+    .zawvee-close-btn {
+      display: none !important;
+    }
+    /* Balanced golden stage height (~355px on iPhone 390x844): never stretched into a 580px tall needle, never cramped! */
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-stage,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-stage {
+      flex: 0 0 auto !important; height: clamp(310px, 48dvh, 390px) !important; min-height: 310px !important; max-height: 390px !important;
+      width: 100% !important;
+    }
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-controls,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-controls {
+      flex: 1 1 auto !important; max-height: none !important; height: auto !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      padding: 18px 20px calc(26px + env(safe-area-inset-bottom, 0px)) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      gap: 12px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      background: #ffffff !important;
+      box-sizing: border-box !important;
+    }
+    /* Never truncate takeaway sentences on full-height mobile screens */
+    .phone-controls .takeaway-card,
+    .phone-controls .takeaway-line,
+    .phone-controls .takeaway,
+    .mobile-phone-frame .phone-controls .takeaway-card {
+      max-height: none !important;
+      -webkit-line-clamp: unset !important;
+      line-clamp: unset !important;
+      overflow: visible !important;
+      display: block !important;
+      flex-shrink: 0 !important;
+    }
+    .phone-controls .sliders-list,
+    .phone-controls .controls-block,
+    .mobile-phone-frame .phone-controls .sliders-list,
+    .mobile-phone-frame .phone-controls .controls-block {
+      margin-top: 4px !important;
+      gap: 6px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* Compact Admin Studio 375x540 phone frame exception */
+  @media (max-width: 768px) and (max-height: 575px) {
+    .zawvee-mobile-top-bar {
+      display: none !important;
+    }
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-stage,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-stage {
+      flex: 0 0 285px !important;
+      height: 285px !important;
+      min-height: 285px !important;
+      max-height: 285px !important;
+    }
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-controls,
+    html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-controls {
+      flex: 1 1 auto !important;
+      padding: 10px 16px 12px !important;
+      gap: 4px !important;
+    }
+  }
+
+  /* === ZAWVEE LUMINOUS WHITE & OBSIDIAN BUTTON THEME === */
+  /* Luminous Pure White Outer, Card & Stage Grounds (non-dark stages) */
+  .desktop-card, .math-panel, .phone-controls, .drawer-controls, .mobile-phone-frame {
+    background-color: #ffffff;
+  }
+  .chat-pill-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.10);
+  }
+  .pill-subtitle, .pill-sub {
+    color: #1e293b;
+  }
+  .hero-sub, .panel-desc, .concept-label, .formula-sub, .live-substitution, .seg-label, .mode-label, .takeaway, .step-sub {
+    color: #0f172a;
+  }
+  .audience button {
+    color: #1e293b;
+  }
+  .audience button.active {
+    color: #0f172a;
+  }
+  /* Segmented Control Tracks: Pure White Inset Bar (Zero Gray Tracks) */
+  .segment, .seg-row, .seg-bar, .segmented, .segmented-control, .mini-switch, .preset-strip,
+  .season-buttons, .city-chips-row, .light-mode-buttons, .machine-tabs, .chamber-btn-group,
+  .scale-buttons, .view-mode-pill, .view-switcher, .mode-switcher {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .view-mode-pill {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  /* Segmented Buttons: Readable Charcoal -> 1H2+1O2=1H2O Obsidian Active Pill */
+  .segment button, .seg-btn, .segment-btn, .segmented-btn, .mini-switch button, .mini-switch-btn,
+  .preset-strip .preset-btn, .season-btn, .city-chip-btn, .light-mode-btn, .surface-btn, .phase-btn,
+  .mode-chip, .machine-tab-btn, .chamber-btn-group .ch-btn, .view-mode-pill .view-pill-btn, .scale-btn,
+  .move-btn, .seg-row button, .switch-btn, .mode-btn, .view-btn {
+    background: transparent;
+    color: #334155;
+    font-weight: 600;
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .segment button:hover:not(.active), .seg-btn:hover:not(.active), .segment-btn:hover:not(.active),
+  .mini-switch button:hover:not(.active), .mini-switch-btn:hover:not(.active), .preset-strip .preset-btn:hover:not(.active),
+  .season-btn:hover:not(.active), .city-chip-btn:hover:not(.active), .light-mode-btn:hover:not(.active),
+  .surface-btn:hover:not(.active), .phase-btn:hover:not(.active), .mode-chip:hover:not(.active),
+  .machine-tab-btn:hover:not(.active), .view-mode-pill .view-pill-btn:hover:not(.active),
+  .scale-btn:hover:not(.active), .move-btn:hover:not(.active), .switch-btn:hover:not(.active),
+  .mode-btn:hover:not(.active), .view-btn:hover:not(.active) {
+    background: rgba(15, 23, 42, 0.05);
+    color: #0f172a;
+  }
+  .segment button.active:not([data-act]):not([data-op]):not([data-switch="open"]),
+  .seg-btn.active, .segment-btn.active, .segmented-btn.active, .mini-switch button.active,
+  .mini-switch-btn.active, .preset-strip .preset-btn.active, .season-btn.active, .city-chip-btn.active,
+  .light-mode-btn.active, .surface-btn.active, .phase-btn.active, .mode-chip.active, .machine-tab-btn.active,
+  .chamber-btn-group .ch-btn.active, .view-mode-pill .view-pill-btn.active, .scale-btn.active,
+  .move-btn.active, .seg-row button.active, .switch-btn.active, .mode-btn.active, .view-btn.active {
+    color: #ffffff;
+    background: linear-gradient(180deg, #3a3a3c 0%, #1d1d1f 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.20);
+  }
+  /* Standalone Option / Preset / Stage-Toggle Chips: Pure White Floating Pill -> Glossy Obsidian Active */
+  .eq-chip, .preset-chip, .preset-pill, .preset-btn, .control-chip, .chip-btn, .pct-chip, .pair-chip,
+  .num-chip, .unit-chip, .bulb-chip, .food-chip, .den-chip, .expr-chip, .organ-chip, .sub-chip,
+  .angle-chip, .ground-pill, .basin-btn, .object-chip, .scenario-chip, .factor-chip, .shape-btn,
+  .org-btn, .magnet-chip, .stage-toggle-btn, .toggle-btn, .spectrum-chip, .ch-btn, .apple-btn,
+  [class*="-pt-chip"], [class*="-mode-chip"], [class*="-case-chip"], [class*="-tool-chip"] {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid rgba(15, 23, 42, 0.13);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .eq-chip:hover:not(.active), .preset-chip:hover:not(.active), .preset-pill:hover:not(.active),
+  .preset-btn:hover:not(.active), .control-chip:hover:not(.active), .chip-btn:hover:not(.active),
+  .pct-chip:hover:not(.active), .pair-chip:hover:not(.active), .num-chip:hover:not(.active),
+  .unit-chip:hover:not(.active), .bulb-chip:hover:not(.active), .food-chip:hover:not(.active),
+  .den-chip:hover:not(.active), .expr-chip:hover:not(.active), .organ-chip:hover:not(.active),
+  .sub-chip:hover:not(.active), .angle-chip:hover:not(.active), .ground-pill:hover:not(.active),
+  .basin-btn:hover:not(.active), .object-chip:hover:not(.active), .scenario-chip:hover:not(.active),
+  .factor-chip:hover:not(.active), .shape-btn:hover:not(.active), .org-btn:hover:not(.active),
+  .magnet-chip:hover:not(.active), .stage-toggle-btn:hover:not(.active), .toggle-btn:hover:not(.active),
+  .spectrum-chip:hover:not(.active), .ch-btn:hover:not(.active), .apple-btn:hover:not(.active) {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.26);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  .eq-chip.active, .preset-chip.active, .preset-pill.active, .preset-btn.active, .control-chip.active,
+  .chip-btn.active, .pct-chip.active, .pair-chip.active, .num-chip.active, .unit-chip.active,
+  .bulb-chip.active, .food-chip.active, .den-chip.active, .expr-chip.active, .organ-chip.active,
+  .sub-chip.active, .angle-chip.active, .ground-pill.active, .basin-btn.active, .object-chip.active,
+  .scenario-chip.active, .factor-chip.active, .shape-btn.active, .org-btn.active, .magnet-chip.active,
+  .stage-toggle-btn.active, .toggle-btn.active, .spectrum-chip.active, .ch-btn.active, .apple-btn.active,
+  [class*="-pt-chip"].active, [class*="-mode-chip"].active, [class*="-case-chip"].active, [class*="-tool-chip"].active {
+    color: #ffffff;
+    background: linear-gradient(180deg, #3a3a3c 0%, #1d1d1f 100%);
+    border-color: #1d1d1f;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.20);
+  }
+  .preset-chip .chip-label, .magnet-chip .magnet-chip-label { color: #0f172a; }
+  .preset-chip .chip-sub { color: #1e293b; }
+  .preset-chip.active .chip-label, .magnet-chip.active .magnet-chip-label { color: #ffffff; }
+  .preset-chip.active .chip-sub { color: rgba(255, 255, 255, 0.80); }
+  /* Circular Steppers & Secondary Utility Buttons: Crisp Pure White Tactile Circles/Pills */
+  .step-btn, .stepper-btn, .coin-add-btn, .reset-btn, .clear-btn, .clear-chip, .secondary-btn,
+  .soft-action-btn:not(.is-primary), .replant-btn:not(.urgent), .step-nav-btn, .btn-reset,
+  .action-btn:not(.primary):not(.active), .force-btn:not(.push),
+  .pill-expand-btn, .pill-action-btn, .drawer-close-btn, .zawvee-mobile-close-btn {
+    background: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  .step-btn:hover:not(:disabled), .stepper-btn:hover:not(:disabled), .coin-add-btn:hover:not(:disabled),
+  .reset-btn:hover:not(:disabled), .clear-btn:hover:not(:disabled), .clear-chip:hover:not(:disabled),
+  .secondary-btn:hover:not(:disabled), .soft-action-btn:not(.is-primary):hover, .replant-btn:not(.urgent):hover,
+  .step-nav-btn:hover:not(:disabled), .btn-reset:hover, .action-btn:not(.primary):not(.active):hover,
+  .force-btn:not(.push):hover, .drawer-close-btn:hover, .zawvee-mobile-close-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    border-color: rgba(15, 23, 42, 0.28);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+  }
+  .action-btn.active, .replant-btn.urgent, .play-btn.playing {
+    background: linear-gradient(180deg, #3a3a3c 0%, #1d1d1f 100%);
+    color: #ffffff;
+    border-color: #1d1d1f;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.20);
+  }
+  /* Primary Actions: Vibrant Glossy Apple Blue */
+  .push-btn, .go-btn, .play-btn:not(.playing), .primary-btn:not(:disabled), .primary-action-btn,
+  .action-btn.primary, .force-btn.push, .soft-action-btn.is-primary, .btn-drop,
+  .stage-pill-btn, .spin-pill-btn, .fire-pill-btn, .roll-pill-btn {
+    background: linear-gradient(180deg, #3d9eff 0%, #0071e3 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 8px rgba(0, 113, 227, 0.26);
+  }
+  .phone-stage, .drawer-stage, .stage-panel {
+    background: #ffffff !important;
+  }
+  .pill-icon-box {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  }
+  </style>
+<script id="zawvee-mobile-topbar-unifier">
+(function() {
+  try {
+    var inIframe = false;
+    try { inIframe = (window.self !== window.top); } catch (e) { inIframe = true; }
+    if (inIframe) {
+      // On the website the lab keeps its own top bar and close button even in a frame (no in-iframe).
+      return;
+    }
+    var params = new URLSearchParams(window.location.search || '');
+    if (params.get('admin') === '1' || params.get('showcase') === '1' || params.get('view') === 'all') return;
+
+    function getCleanTitle() {
+      var heroEl = document.querySelector('.hero-title');
+      if (heroEl && heroEl.textContent) {
+        var txt = heroEl.textContent.trim();
+        if (txt.length >= 2 && !txt.toLowerCase().includes('topic:') && !/[\\^_{}=]/.test(txt) && !heroEl.querySelector('.katex')) {
+          return txt;
+        }
+      }
+      var dt = (document.title || '')
+        .replace(/^Zawvee\s*[-–—•:]\s*/i, '')
+        .replace(/\s*\(.*?\)\s*/g, '')
+        .replace(/\s*[-–—•|].*$/, '')
+        .trim();
+      return dt || 'Interactive Simulation';
+    }
+
+    function ensureTopBar() {
+      var frame = document.querySelector('.mobile-phone-frame');
+      if (!frame) return;
+      var existing = frame.querySelector('.zawvee-mobile-top-bar');
+      var titleText = getCleanTitle();
+      if (existing) {
+        var titleNode = existing.querySelector('.zawvee-mobile-title');
+        if (titleNode) titleNode.textContent = titleText;
+        return;
+      }
+      var topBar = document.createElement('div');
+      topBar.className = 'zawvee-mobile-top-bar';
+      topBar.innerHTML =
+        '<div class="zawvee-mobile-title-wrap">' +
+          '<span class="zawvee-mobile-dot"></span>' +
+          '<span class="zawvee-mobile-title"></span>' +
+        '</div>' +
+        '<button type="button" class="zawvee-mobile-close-btn" aria-label="Close interactive" title="Close">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+            '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>' +
+          '</svg>' +
+        '</button>';
+      topBar.querySelector('.zawvee-mobile-title').textContent = titleText;
+      topBar.querySelector('.zawvee-mobile-close-btn').addEventListener('click', function(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        try { window.parent.postMessage({ type: 'close-preview-modal' }, '*'); } catch (err) {}
+        try { window.close(); } catch (err) {}
+        if (window.history && window.history.length > 1) {
+          try { window.history.back(); return; } catch (err) {}
+        }
+        window.location.href = '/';
+      });
+      frame.insertBefore(topBar, frame.firstChild);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', ensureTopBar);
+    } else {
+      ensureTopBar();
+    }
+    setTimeout(ensureTopBar, 80);
+  } catch (e) {}
+})();
+</script>
+
+  <style id="zawvee-design-system-v2">
+    /* === ZAWVEE LABS v2 STANDARD DESIGN SYSTEM (Modeled on lines-geometry.html) === */
+    :root {
+      --zv-ink: #192334;
+      --zv-primary: #4776DF;
+      --zv-primary-vivid: #1d64e8;
+      --zv-secondary: #9275D9;
+      --zv-contrast: #E9AB48;
+      --zv-measure: #279E83;
+      --zv-ice-bg: #eef4fd;
+      --zv-chip-bg: #ebf2ff;
+      --zv-chip-ink: #1654c8;
+    }
+
+    /* Typography & Refined Card Surfaces */
+    body { color: #192334; }
+    .hero-title, .panel-title, .panel-header-title, .pill-title, .zawvee-mobile-title {
+      color: #192334 !important;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub, .panel-desc, .panel-subtitle, .panel-header-sub, .formula-sub,
+    .live-substitution, .seg-label, .mode-label, .slider-head, .slider-label-row,
+    .control-header, .control-label-row, .slider-header, .step-sub {
+      color: #192334;
+    }
+    .desktop-card {
+      border-color: rgba(25, 35, 52, 0.09) !important;
+      box-shadow: 0 20px 50px -14px rgba(25, 35, 52, 0.11) !important;
+    }
+    .mobile-phone-frame {
+      border-color: rgba(25, 35, 52, 0.09) !important;
+      box-shadow: 0 18px 44px -10px rgba(25, 35, 52, 0.12) !important;
+    }
+    .math-panel {
+      border-right-color: rgba(71, 118, 223, 0.10) !important;
+    }
+    .phone-stage, .drawer-stage {
+      border-bottom-color: rgba(71, 118, 223, 0.10) !important;
+    }
+    .zawvee-mobile-dot {
+      background: #1d64e8 !important;
+    }
+
+    /* Chat Pill Card */
+    .chat-pill-card {
+      border-color: rgba(25, 35, 52, 0.10) !important;
+      box-shadow: 0 2px 10px rgba(25, 35, 52, 0.05) !important;
+    }
+    .chat-pill-card:hover {
+      border-color: #4776DF !important;
+      box-shadow: 0 8px 24px rgba(71, 118, 223, 0.16) !important;
+    }
+    .chat-pill-card:hover .pill-expand-btn,
+    .chat-pill-card:hover .pill-action-btn {
+      background: #1d64e8 !important;
+      color: #ffffff !important;
+      border-color: #1d64e8 !important;
+    }
+
+    /* Elevated Pure-White Floating Stage Pills & Badges */
+    .stage-pill, .stage-badge, .canvas-overlay-pill, .canvas-legend-pill, .stage-hint, .stage-overlay-hint {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(25, 35, 52, 0.08) !important;
+      box-shadow: 0 4px 14px rgba(25, 35, 52, 0.07), 0 1px 2px rgba(25, 35, 52, 0.04) !important;
+      color: #192334 !important;
+    }
+
+    /* Tactile White Segmented Pill Tracks -> Curated Royal Blue Active Pill */
+    .segment, .seg-row, .seg-bar, .seg-control, .segmented, .segmented-control,
+    .preset-strip, .preset-seg, .stage-seg, .season-buttons,
+    .city-chips-row, .light-mode-buttons, .machine-tabs, .chamber-btn-group,
+    .scale-buttons, .view-mode-pill, .view-switcher, .mode-switcher {
+      background: #ffffff !important;
+      border: 1px solid rgba(25, 35, 52, 0.10) !important;
+      border-radius: 15px !important;
+      padding: 3.5px !important;
+      box-shadow: 0 2px 8px rgba(25, 35, 52, 0.04), inset 0 1px 2px rgba(25, 35, 52, 0.02) !important;
+    }
+    .view-mode-pill, .stage-seg {
+      background: rgba(255, 255, 255, 0.96) !important;
+      box-shadow: 0 4px 14px rgba(25, 35, 52, 0.08) !important;
+    }
+
+    /* Standalone Option / Preset / Choice Chips: Crisp White -> Curated Royal Blue Active Pill */
+    .rx-btn, .phase-btn, .river-btn, .eq-chip, .preset-chip, .preset-pill, .preset-btn,
+    .control-chip, .chip-btn, .pct-chip, .pair-chip, .num-chip, .unit-chip, .bulb-chip,
+    .food-chip, .den-chip, .expr-chip, .organ-chip, .sub-chip, .angle-chip, .ground-pill,
+    .basin-btn, .object-chip, .scenario-chip, .factor-chip, .shape-btn, .org-btn,
+    .magnet-chip, .toggle-btn, .spectrum-chip, .ch-btn, .apple-btn,
+    [class*="-pt-chip"], [class*="-mode-chip"], [class*="-case-chip"], [class*="-tool-chip"] {
+      background: #ffffff !important;
+      color: #192334 !important;
+      border: 1px solid rgba(25, 35, 52, 0.11) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 1px 3px rgba(25, 35, 52, 0.04) !important;
+      font-weight: 600 !important;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .rx-btn:hover:not(.active), .phase-btn:hover:not(.active), .river-btn:hover:not(.active),
+    .eq-chip:hover:not(.active), .preset-chip:hover:not(.active), .preset-pill:hover:not(.active),
+    .preset-btn:hover:not(.active), .control-chip:hover:not(.active), .chip-btn:hover:not(.active),
+    .pct-chip:hover:not(.active), .pair-chip:hover:not(.active), .num-chip:hover:not(.active),
+    .unit-chip:hover:not(.active), .bulb-chip:hover:not(.active), .food-chip:hover:not(.active),
+    .den-chip:hover:not(.active), .expr-chip:hover:not(.active), .organ-chip:hover:not(.active),
+    .sub-chip:hover:not(.active), .angle-chip:hover:not(.active), .ground-pill:hover:not(.active),
+    .basin-btn:hover:not(.active), .object-chip:hover:not(.active), .scenario-chip:hover:not(.active),
+    .factor-chip:hover:not(.active), .shape-btn:hover:not(.active), .org-btn:hover:not(.active),
+    .magnet-chip:hover:not(.active), .toggle-btn:hover:not(.active), .spectrum-chip:hover:not(.active),
+    .ch-btn:hover:not(.active), .apple-btn:hover:not(.active):not(.primary),
+    [class*="-pt-chip"]:hover:not(.active), [class*="-mode-chip"]:hover:not(.active),
+    [class*="-case-chip"]:hover:not(.active), [class*="-tool-chip"]:hover:not(.active) {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.26) !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Segmented Track Buttons (Transparent Resting -> Glossy Apple Obsidian Black Active) */
+    .segment button:not([data-act="aud-simple"]):not([data-act="aud-stem"]):not([data-act="aud-standard"]),
+    .seg-btn, .segment-btn, .segmented-btn, .seg-tab,
+    .preset-strip .preset-btn, .preset-seg .preset-btn,
+    .stage-seg .stage-seg-btn, .stage-seg-btn, .season-btn, .city-chip-btn, .light-mode-btn,
+    .surface-btn, .mode-chip, .machine-tab-btn, .chamber-btn-group .ch-btn,
+    .view-mode-pill .view-pill-btn, .scale-btn, .move-btn, .seg-row button,
+    .switch-btn, .mode-btn, .view-btn {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      color: #192334 !important;
+      border-radius: 11px !important;
+      font-weight: 600 !important;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .segment button:not([data-act="aud-simple"]):not([data-act="aud-stem"]):not([data-act="aud-standard"]):hover:not(.active),
+    .seg-btn:hover:not(.active), .segment-btn:hover:not(.active),
+    .segmented-btn:hover:not(.active), .seg-tab:hover:not(.active),
+    .preset-strip .preset-btn:hover:not(.active), .preset-seg .preset-btn:hover:not(.active),
+    .stage-seg-btn:hover:not(.active), .season-btn:hover:not(.active), .city-chip-btn:hover:not(.active),
+    .light-mode-btn:hover:not(.active), .surface-btn:hover:not(.active), .mode-chip:hover:not(.active),
+    .machine-tab-btn:hover:not(.active), .view-mode-pill .view-pill-btn:hover:not(.active),
+    .scale-btn:hover:not(.active), .move-btn:hover:not(.active), .seg-row button:hover:not(.active),
+    .switch-btn:hover:not(.active), .mode-btn:hover:not(.active), .view-btn:hover:not(.active) {
+      background: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+    }
+
+    /* Stage Utility & Action Pills */
+    .stage-toggle-btn, .stage-replay-btn, .stage-action-btn, .stage-split-btn, .stage-earth-btn {
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: #192334 !important;
+      border: 1px solid rgba(25, 35, 52, 0.10) !important;
+      box-shadow: 0 4px 14px rgba(25, 35, 52, 0.08) !important;
+      font-weight: 600 !important;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .stage-toggle-btn:hover:not(.active), .stage-replay-btn:hover, .stage-action-btn:hover,
+    .stage-split-btn:hover:not(.active), .stage-earth-btn:hover {
+      background: #f5f8ff !important;
+      color: #1654c8 !important;
+      border-color: rgba(71, 118, 223, 0.36) !important;
+      box-shadow: 0 5px 16px rgba(71, 118, 223, 0.14) !important;
+    }
+
+    /* Unified Active State: Glossy Apple Obsidian Black Pill (Control Side) */
+    .segment button.active:not([data-act]):not([data-op]):not([data-switch="open"]),
+    .segment button.active[data-act="op-add"], .segment button[data-op="add"].active, .segment button.active[data-switch="open"],
+    .seg-btn.active, .segment-btn.active, .segmented-btn.active, .seg-tab.active,
+    .preset-strip .preset-btn.active, .preset-seg .preset-btn.active,
+    .stage-seg .stage-seg-btn.active, .stage-seg-btn.active,
+    .season-btn.active, .city-chip-btn.active, .light-mode-btn.active, .surface-btn.active,
+    .mode-chip.active, .machine-tab-btn.active, .chamber-btn-group .ch-btn.active,
+    .view-mode-pill .view-pill-btn.active, .scale-btn.active, .move-btn.active,
+    .seg-row button.active, .switch-btn.active, .mode-btn.active, .view-btn.active,
+    .rx-btn.active, .phase-btn.active, .river-btn.active,
+    .eq-chip.active, .preset-chip.active, .preset-pill.active, .preset-btn.active,
+    .control-chip.active, .chip-btn.active, .pct-chip.active, .pair-chip.active,
+    .num-chip.active, .unit-chip.active, .bulb-chip.active, .food-chip.active,
+    .den-chip.active, .expr-chip.active, .organ-chip.active, .sub-chip.active,
+    .angle-chip.active, .ground-pill.active, .basin-btn.active, .object-chip.active,
+    .scenario-chip.active, .factor-chip.active, .shape-btn.active, .org-btn.active,
+    .magnet-chip.active,
+    .toggle-btn.active, .spectrum-chip.active, .ch-btn.active, .apple-btn.active,
+    .action-btn.active, .play-btn.playing,
+    [class*="-pt-chip"].active, [class*="-mode-chip"].active,
+    [class*="-case-chip"].active, [class*="-tool-chip"].active {
+      color: #ffffff !important;
+      background: linear-gradient(180deg, #3a3a3c 0%, #1d1d1f 100%) !important;
+      border-color: #1d1d1f !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+    }
+    .stage-toggle-btn.active, .stage-split-btn.active {
+      color: #ffffff !important;
+      background: linear-gradient(180deg, #2d70f3 0%, #1552c8 100%) !important;
+      border-color: #1552c8 !important;
+      box-shadow: 0 4px 12px rgba(29, 100, 232, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* Simple vs STEM Toggle: Preserved Glossy Apple Obsidian Black Active Pill */
+    .mini-switch, .audience {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      border-radius: 11px !important;
+      padding: 3px !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    }
+    .mini-switch button, .mini-switch-btn, .audience button,
+    button[data-mode="simple"], button[data-mode="stem"],
+    button[data-act="aud-simple"], button[data-act="aud-stem"], button[data-act="aud-standard"] {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      color: #334155 !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .mini-switch button:hover:not(.active), .mini-switch-btn:hover:not(.active), .audience button:hover:not(.active),
+    button[data-mode="simple"]:hover:not(.active), button[data-mode="stem"]:hover:not(.active),
+    button[data-act="aud-simple"]:hover:not(.active), button[data-act="aud-stem"]:hover:not(.active), button[data-act="aud-standard"]:hover:not(.active) {
+      background: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+    }
+    .mini-switch button.active, .mini-switch-btn.active, .audience button.active,
+    button[data-mode="simple"].active, button[data-mode="stem"].active,
+    button[data-act="aud-simple"].active, button[data-act="aud-stem"].active, button[data-act="aud-standard"].active {
+      background: linear-gradient(180deg, #3a3a3c 0%, #1d1d1f 100%) !important;
+      color: #ffffff !important;
+      border-color: #1d1d1f !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+    }
+    .preset-chip.active .chip-label, .magnet-chip.active .magnet-chip-label,
+    .rx-btn.active *, .phase-btn.active *, .river-btn.active *,
+    .object-chip.active *, .scenario-chip.active *, .preset-btn.active * {
+      color: #ffffff !important;
+    }
+    .preset-chip.active .chip-sub {
+      color: rgba(255, 255, 255, 0.86) !important;
+    }
+
+    /* Control-Side Primary Action Buttons: Glossy Apple Obsidian Black */
+    .push-btn, .go-btn, .play-btn:not(.playing), .primary-btn:not(:disabled), .primary-action-btn,
+    .action-btn.primary, .force-btn.push, .soft-action-btn.is-primary, .btn-drop,
+    .apple-btn.primary, .replant-btn {
+      background: linear-gradient(180deg, #3a3a3c 0%, #1d1d1f 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid #1d1d1f !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+    }
+    .push-btn:hover, .go-btn:hover, .play-btn:not(.playing):hover, .primary-btn:hover:not(:disabled),
+    .primary-action-btn:hover, .action-btn.primary:hover, .force-btn.push:hover,
+    .soft-action-btn.is-primary:hover, .btn-drop:hover, .apple-btn.primary:hover, .replant-btn:hover {
+      background: linear-gradient(180deg, #2c2c2e 0%, #0f172a 100%) !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    /* Stage Action Pills: Keep Stage Blue */
+    .stage-pill-btn, .spin-pill-btn, .fire-pill-btn, .roll-pill-btn {
+      background: linear-gradient(180deg, #2d70f3 0%, #1552c8 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 4px 12px rgba(29, 100, 232, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* Tactile Filled-Progress Sliders (Zawvee Labs v2) */
+    input[type="range"] {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      height: 36px !important;
+      background: transparent !important;
+      touch-action: none !important;
+      cursor: pointer !important;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(90deg, #1d64e8 0%, #1d64e8 var(--pct, 50%), #e2e8f0 var(--pct, 50%), #e2e8f0 100%) !important;
+      border: none !important;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(90deg, #1d64e8 0%, #1d64e8 var(--pct, 50%), #e2e8f0 var(--pct, 50%), #e2e8f0 100%) !important;
+      border: none !important;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      width: 24px !important;
+      height: 24px !important;
+      border-radius: 50% !important;
+      margin-top: -9px !important;
+      background: #1d64e8 !important;
+      border: 4.5px solid #ffffff !important;
+      box-shadow: 0 3px 10px rgba(25, 35, 52, 0.22), 0 0 0 1px rgba(71, 118, 223, 0.18) !important;
+      transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+    }
+    input[type="range"]:active::-webkit-slider-thumb {
+      transform: scale(1.10) !important;
+      box-shadow: 0 4px 14px rgba(29, 100, 232, 0.34), 0 0 0 1px rgba(71, 118, 223, 0.28) !important;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 15px !important;
+      height: 15px !important;
+      border-radius: 50% !important;
+      background: #1d64e8 !important;
+      border: 4.5px solid #ffffff !important;
+      box-shadow: 0 3px 10px rgba(25, 35, 52, 0.22), 0 0 0 1px rgba(71, 118, 223, 0.18) !important;
+    }
+    .slider-row input[type="range"] {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+    }
+
+    /* Soft Ice-Blue Slider Value Chips */
+    .slider-val, .control-val, .var-val, .slider-val-tag, .slider-val-badge, .control-value, .param-val {
+      background: #ebf2ff !important;
+      color: #1654c8 !important;
+      border: 1px solid rgba(71, 118, 223, 0.14) !important;
+      border-radius: 9px !important;
+      padding: 3px 9px !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums !important;
+      line-height: 1.25 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* Soft Ice-Blue Info Takeaway Cards */
+    .takeaway-card, .takeaway-box, .takeaway-line, .takeaway {
+      background: #eef4fd !important;
+      border: 1px solid rgba(71, 118, 223, 0.15) !important;
+      border-left: 1px solid rgba(71, 118, 223, 0.15) !important;
+      border-radius: 14px !important;
+      padding: 11px 14px !important;
+      color: #192334 !important;
+      box-shadow: none !important;
+    }
+    .takeaway-card .takeaway, .takeaway-box .takeaway,
+    .takeaway-card .takeaway-text, .takeaway-box .takeaway-text,
+    .takeaway-card p, .takeaway-box p {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      color: #192334 !important;
+      box-shadow: none !important;
+    }
+    /* Guaranteed WCAG AAA High-Contrast Takeaway Badges, Pills & Header Labels */
+    .takeaway-badge, .takeaway-pill {
+      background: #ffffff !important;
+      color: #1246b5 !important;
+      border: 1px solid rgba(71, 118, 223, 0.24) !important;
+      border-radius: 999px !important;
+      padding: 3px 10px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 1px 3px rgba(25, 35, 52, 0.06) !important;
+    }
+    .takeaway-badge *, .takeaway-pill * {
+      color: #1246b5 !important;
+    }
+    .takeaway-dot:not([style*="background"]),
+    .takeaway-pill-dot:not([style*="background"]) {
+      background: #1d64e8 !important;
+    }
+    .takeaway-header-row > span:not(.takeaway-badge):not(.takeaway-pill),
+    .takeaway-hint, .takeaway-meta {
+      color: #192334 !important;
+      font-weight: 600 !important;
+    }
+
+    /* High-Contrast Guard for Semantic Status Tags & Operation Buttons (WCAG AA+) */
+    .hero-division-tag.rem {
+      background: #fff7ed !important;
+      color: #9a3412 !important;
+      border: 1px solid rgba(154, 52, 18, 0.18) !important;
+    }
+    .type-prime {
+      background: #ecfdf5 !important;
+      color: #065f46 !important;
+    }
+    .hero-eq .state-pill.balanced {
+      background: #ebf2ff !important;
+      color: #1246b5 !important;
+    }
+    .segment button[data-op="sub"].active {
+      background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%) !important;
+      color: #ffffff !important;
+    }
+    .phone-controls .takeaway-card, .phone-controls .takeaway-box,
+    .phone-controls .takeaway-line, .phone-controls .takeaway,
+    .drawer-controls .takeaway-card, .drawer-controls .takeaway-box,
+    .drawer-controls .takeaway-line, .drawer-controls .takeaway {
+      padding: 9px 12px !important;
+      border-radius: 12px !important;
+    }
+  </style>
+  <script id="zawvee-design-v2-slider-fill">
+  (function() {
+    try {
+      function syncRange(el) {
+        if (!el || !el.style || typeof el.style.setProperty !== 'function') return;
+        var min = parseFloat(el.min); if (isNaN(min)) min = 0;
+        var max = parseFloat(el.max); if (isNaN(max)) max = 100;
+        var val = parseFloat(el.value); if (isNaN(val)) val = min;
+        var pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        if (pct < 0) pct = 0;
+        if (pct > 100) pct = 100;
+        el.style.setProperty('--pct', pct.toFixed(2) + '%');
+      }
+      function syncAllRanges() {
+        if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+        var list = document.querySelectorAll('input[type="range"]');
+        for (var i = 0; i < list.length; i++) syncRange(list[i]);
+      }
+      syncAllRanges();
+      if (typeof setTimeout === 'function') setTimeout(syncAllRanges, 120);
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('DOMContentLoaded', syncAllRanges);
+        document.addEventListener('input', function(e) {
+          if (e && e.target && e.target.type === 'range') syncRange(e.target);
+        }, true);
+        document.addEventListener('change', function(e) {
+          if (e && e.target && e.target.type === 'range') syncRange(e.target);
+        }, true);
+        document.addEventListener('click', function() {
+          if (typeof setTimeout === 'function') setTimeout(syncAllRanges, 24);
+        }, true);
+      }
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('load', syncAllRanges);
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <script src="../assets/demo/timings.js?v=5"></script>
+  <script src="../demo-core.js?v=5"></script>
+  <script src="water-cycle-tour.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* The zawvee board, as the app draws it (frontend/app/globals.css, CanvasToolbar.css), for the website's
+   pre-recorded demos. Light theme, "Blue" accent, academic board design. Everything is scoped under .zd so the
+   landing pages' own rules (span, canvas, header, h1) never reach in, and the demo never leaks out. */
+@font-face{font-family:"Zd Inter";src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Zd STIX";src:url(assets/demo/stix-two-text.woff2) format("woff2");font-weight:500;font-display:swap}
+
+.zd{
+  --z-ui-raised:#fff;--z-ui-border:rgba(32,43,60,.11);--z-ui-hover:rgba(32,43,60,.05);
+  --z-ui-text:#202B3C;--z-ui-textSoft:#3A4659;--z-ui-textMuted:#5A677A;
+  --accent-top:#8EBEFF;--accent-mid:#2A6AE0;--accent-deep:#1848B0;
+  /* Board "primary" role: deep outline, mid shade, soft fill, text */
+  --ink:#111827;--b-mid:#3B73D9;--b-soft:#E6EEFB;--b-shade:#B9CFF4;--b-deep:#2C5FBF;
+  --dock-bottom:max(14px,env(safe-area-inset-bottom,0px));--dock-width:min(660px,100vw - 24px);
+  position:fixed;inset:0;z-index:1000;background:#fff;color:var(--z-ui-text);
+  font:400 16px/1.5 "Zd Inter","Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  letter-spacing:normal;text-align:left;overflow:hidden;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;animation:zd-open .32s cubic-bezier(.2,.7,.2,1) both
+}
+.zd[data-leaving]{animation:zd-close .26s ease-in both}
+@keyframes zd-open{from{opacity:0;transform:scale(.985)}}
+@keyframes zd-close{to{opacity:0;transform:scale(.985)}}
+.zd *,.zd *::before,.zd *::after{box-sizing:border-box}
+:where(.zd) span{position:static;white-space:normal}
+:where(.zd) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(.zd) svg{overflow:visible}
+/* The landing page underlines its headline with "span svg"; nothing of that inside the demo. */
+:where(.zd) span svg{position:static;z-index:auto;animation:none;left:auto;bottom:auto}
+html.zd-lock,html.zd-lock body{overflow:hidden}
+
+/* ── Top bar: More (left), the buddy (centre), board tools (right) ── */
+.zd-top{position:absolute;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;pointer-events:none}
+.zd-top>*{pointer-events:auto}
+.grain-capsule{
+  font:560 15px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Zd Inter",sans-serif;letter-spacing:-.02em;color:#fff;
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 1px 2px rgba(20,60,140,.16);background-color:var(--accent-mid);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.28'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,var(--accent-top) 0%,var(--accent-mid) 52%,var(--accent-deep) 100%);
+  background-size:160px 160px,cover;background-blend-mode:soft-light,normal
+}
+.zd .zd-more{display:flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;color:#fff}
+.zd-more svg{width:18px;height:18px}
+.zd-buddy{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.z-toolbar{display:inline-flex;align-items:center;gap:2px;height:36px;padding:2px;border-radius:999px;border:1px solid var(--z-ui-border);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.zd .z-tb-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;color:var(--z-ui-textSoft);transition:background-color .12s,color .12s,transform .12s}
+.z-tb-btn svg{width:18px;height:18px}
+.zd .z-tb-btn:hover{background:var(--z-ui-hover);color:var(--z-ui-text)}
+.zd .z-tb-btn:active{transform:scale(.92)}
+.z-tb-sep{width:1px;height:16px;margin:0 3px;background:var(--z-ui-border)}
+.zd-pages{position:absolute;left:20px;bottom:24px;z-index:40}
+.zd-pages b{padding:0 8px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--z-ui-text)}
+@media(max-width:639px){
+  .zd-top{height:60px;padding:0 12px}
+  .zd .zd-more{width:36px;padding:0}
+  .zd-more span{display:none}
+  .zd .z-tb-redo{display:none}
+}
+@media(max-width:1023px){.zd-pages{display:none}}
+
+/* ── The buddy (Mascot.tsx): glossy ghost in a white disc, our eyes and mouth on top ── */
+.z-mascot{--mascot:48px;--drift:0px;--rise:-4px;--lean:3deg;--cycle:3.8s;position:relative;width:var(--mascot);height:var(--mascot);flex:none}
+@media(min-width:640px){.z-mascot{--mascot:54px}}
+.z-mascot-body{position:absolute;inset:0;border-radius:999px;background:#fff;overflow:hidden;
+  box-shadow:0 2px 10px rgba(15,23,42,.14),0 0 0 1px rgba(15,23,42,.06);
+  animation:mascot-float var(--cycle) ease-in-out infinite;transition:box-shadow .24s ease,translate .24s cubic-bezier(.3,1.8,.5,1)}
+.z-mascot-art,.z-mascot-face{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.12);transition:rotate .26s cubic-bezier(.3,1.5,.5,1),translate .21s ease-out}
+.z-mascot-eye{transform-box:fill-box;transform-origin:center;transition:transform 70ms ease-in}
+.z-mascot[data-blink] .z-mascot-eye{transform:scaleY(.1)}
+.z-mascot-eyes{transform-box:fill-box;transform-origin:center;transition:transform .26s ease,translate .2s ease,scale .2s cubic-bezier(.3,1.6,.5,1),opacity .14s ease}
+.z-mascot-joy{opacity:0;transition:opacity .16s ease}
+.z-mascot-mouth{opacity:0;transform-box:fill-box;transform-origin:50% 15%;transform:scaleY(var(--mouth,.2));transition:opacity .14s ease,transform 90ms ease-out}
+.z-mascot[data-state="talking"] .z-mascot-mouth{opacity:1}
+.z-mascot[data-state="talking"] .z-mascot-body{animation:none;transform:translateY(var(--voice-lift,0)) scale(var(--voice-scale,1));transition:transform .125s ease-out}
+.z-mascot[data-look="l"] .z-mascot-eyes{transform:translateX(-3px)}
+.z-mascot[data-look="r"] .z-mascot-eyes{transform:translateX(3px)}
+.z-mascot[data-look="up"] .z-mascot-eyes{transform:translateY(-3px)}
+.z-mascot[data-expr="look-l"] .z-mascot-eyes{translate:-3.5px 0}
+.z-mascot[data-expr="look-r"] .z-mascot-eyes{translate:3.5px 0}
+.z-mascot[data-expr="wide"] .z-mascot-eyes{scale:1.2}
+.z-mascot[data-expr="squint"] .z-mascot-eye{scale:1.05 .55}
+.z-mascot[data-expr="joy"] .z-mascot-eyes{opacity:0}
+.z-mascot[data-expr="joy"] .z-mascot-joy{opacity:1}
+.z-mascot[data-expr="tilt-l"] :is(.z-mascot-art,.z-mascot-face){rotate:-8deg}
+.z-mascot[data-expr="tilt-r"] :is(.z-mascot-art,.z-mascot-face){rotate:8deg}
+.z-mascot[data-expr="hop"] .z-mascot-body{translate:0 -4px}
+.z-mascot[data-expr="nod"] :is(.z-mascot-art,.z-mascot-face){animation:z-mascot-nod .76s cubic-bezier(.4,0,.3,1) both}
+.z-mascot[data-mood="happy"] .z-mascot-body{animation:mascot-hop .9s ease-out 2}
+.z-mascot[data-mood="happy"] .z-mascot-eyes{opacity:0}
+.z-mascot[data-mood="happy"] .z-mascot-joy{opacity:1}
+@keyframes mascot-float{0%,100%{transform:none}25%{transform:translate(var(--drift),var(--rise)) rotate(var(--lean))}50%{transform:translateY(calc(var(--rise)/2))}75%{transform:translate(calc(var(--drift)*-1),var(--rise)) rotate(calc(var(--lean)*-1))}}
+@keyframes z-mascot-nod{0%,100%{translate:0 0}22%{translate:0 3px}45%{translate:0 -1px}68%{translate:0 2px}}
+@keyframes mascot-hop{0%,100%{transform:none}30%{transform:translateY(-6px) scale(1.04,.97)}55%{transform:translateY(0) scale(.97,1.03)}}
+
+/* ── The opening (BoardPrologue): the big buddy thinks, then the first lines appear under it ── */
+.zd-prologue{position:absolute;inset-inline:20px;top:49%;z-index:10;display:grid;place-items:center;max-width:42rem;margin:0 auto;text-align:center;pointer-events:none;transition:opacity .24s ease-out}
+.zd-prologue[data-leaving]{opacity:0}
+.zd-prologue>.board-buddy{position:absolute;bottom:100%;margin-bottom:26px;isolation:isolate;animation:buddy-arrive .26s ease-out both}
+.zd-prologue .z-mascot{--mascot:106px;transform-origin:50% 85%}
+.board-buddy[data-pose="0"] .z-mascot{animation:buddy-move-hop .76s cubic-bezier(.33,0,.27,1)}
+.board-buddy[data-pose="1"] .z-mascot{animation:buddy-move-scan .76s cubic-bezier(.33,0,.27,1)}
+.board-buddy[data-pose="2"] .z-mascot{animation:buddy-move-stretch .76s cubic-bezier(.33,0,.27,1)}
+.board-buddy[data-pose="3"] .z-mascot{animation:buddy-move-jelly .76s cubic-bezier(.33,0,.27,1)}
+.board-buddy[data-pose="4"] .z-mascot{animation:buddy-move-wiggle .76s cubic-bezier(.33,0,.27,1)}
+.board-buddy[data-pose="5"] .z-mascot{animation:buddy-move-peek .76s cubic-bezier(.33,0,.27,1)}
+.buddy-prop{position:absolute;right:-15px;bottom:2px;display:grid;padding:8px;border-radius:50%;background:#fff;color:var(--accent-mid);box-shadow:0 3px 12px rgb(0 0 0/12%);animation:buddy-stir 2.4s ease-in-out infinite;transition:opacity .18s ease-out,scale .22s ease-out,visibility 0s .22s}
+.buddy-prop svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:buddy-arrive .28s ease-out both}
+.board-buddy[data-waiting="false"] .buddy-prop{opacity:0;scale:.75;visibility:hidden}
+.buddy-prop i{position:absolute;bottom:92%;left:38%;width:6px;height:6px;background:currentColor;border-radius:50%;animation:buddy-bubble 1.6s ease-out infinite both}
+.buddy-prop i:nth-of-type(2){left:60%;animation-delay:.5s}
+.buddy-prop i:nth-of-type(3){left:24%;animation-delay:1s}
+@keyframes buddy-move-hop{0%{transform:none}18%{transform:scale(1.14,.84)}45%{transform:translateY(-13px) scale(.96,1.06)}70%{transform:scale(1.12,.88)}85%{transform:scale(.96,1.04)}100%{transform:none}}
+@keyframes buddy-move-scan{30%{transform:translateX(-5px) rotate(-5deg)}65%{transform:translateX(5px) rotate(5deg)}}
+@keyframes buddy-move-stretch{35%{transform:translateY(-6px) scale(.96,1.06) rotate(6deg)}72%{transform:scale(1.03,.97) rotate(-2deg)}}
+@keyframes buddy-move-jelly{0%{transform:none}20%{transform:scale(1.1,.91)}40%{transform:scale(.92,1.08)}60%{transform:scale(1.1,.92)}80%{transform:scale(.97,1.03)}100%{transform:none}}
+@keyframes buddy-move-wiggle{0%,100%{transform:none}15%{transform:rotate(-14deg)}35%{transform:rotate(12deg)}55%{transform:rotate(-9deg)}75%{transform:rotate(5deg)}}
+@keyframes buddy-move-peek{0%,100%{transform:none}30%,60%{transform:translateX(-14px) rotate(-16deg) scale(.95,1.05)}75%{transform:translateX(6px) rotate(6deg)}}
+@keyframes buddy-arrive{from{opacity:0;transform:translateY(6px) scale(.94)}}
+@keyframes buddy-stir{50%{transform:translateY(-4px) rotate(9deg)}}
+@keyframes buddy-bubble{from{opacity:0;transform:scale(.4)}25%{opacity:.9}to{opacity:0;transform:translate(5px,-26px) scale(1.3)}}
+.zd-prologue p{grid-area:1/1;margin:0;font:500 clamp(1.375rem,3.4vw,1.875rem)/1.35 "Zd STIX","STIX Two Text",Georgia,serif;color:var(--z-ui-text);text-wrap:balance;animation:prologue-in .15s cubic-bezier(.2,.7,.2,1) both}
+.zd-prologue p.zd-status{font:500 17px/1.35 "Zd Inter",sans-serif;color:var(--z-ui-textMuted)}
+.prologue-word{display:inline-block;transition:opacity .15s cubic-bezier(.2,.7,.2,1),transform .15s cubic-bezier(.2,.7,.2,1),filter .15s cubic-bezier(.2,.7,.2,1)}
+.prologue-word[data-on="false"]{opacity:0;transform:translateY(4px);filter:blur(3px)}
+@keyframes prologue-in{from{opacity:0;transform:translateY(6px);filter:blur(4px)}}
+@media(max-height:490px){.zd-prologue>.board-buddy{scale:.68;transform-origin:center bottom;margin-bottom:8px}.zd-prologue p{font-size:16px}}
+
+/* ── The composer (TutorCanvasOverlay) ── */
+.zv-dock{position:absolute;left:50%;bottom:var(--dock-bottom);transform:translateX(-50%);width:var(--dock-width);z-index:60;color:var(--z-ui-text)}
+.zv-card{background:var(--z-ui-raised);border:1px solid var(--z-ui-border);box-shadow:0 3px 18px rgb(0 0 0/6%),0 1px 3px rgb(0 0 0/4%);border-radius:24px}
+.zd .zv-card button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:42px;border-radius:50%;transition:background-color .15s,transform .15s,box-shadow .2s;touch-action:manipulation}
+.zd .zv-card button:active:not(:disabled){transform:scale(.96)}
+.zd .zv-card button:focus-visible{outline:2px solid var(--accent-mid);outline-offset:1px}
+.zv-compose{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:0 10px;padding:7px;border-radius:30px;transition:box-shadow .18s,border-radius .18s,border-color .18s}
+.zv-compose[data-expanded="true"]{grid-template-columns:auto 1fr auto auto;gap:6px 4px;border-radius:24px;padding:12px;border-color:var(--accent-mid);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-mid) 12%,transparent)}
+.zv-text{min-width:0;font-size:17px;line-height:1.42;color:var(--z-ui-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zv-text:empty::before{content:attr(data-placeholder);color:var(--z-ui-textMuted);opacity:.88;font-size:16px}
+.zv-compose[data-expanded="true"] .zv-text{grid-column:1/-1;grid-row:1;padding:1px 3px 4px;white-space:normal}
+.zd .zv-plus{background:var(--z-ui-hover)}
+.zd .zv-mic{color:var(--z-ui-textSoft)}
+.zd .zv-primary{background:linear-gradient(155deg,var(--accent-mid),var(--accent-deep));color:#fff;box-shadow:inset 0 1px 2px rgb(255 255 255/30%),0 2px 6px color-mix(in srgb,var(--accent-mid) 26%,transparent)}
+.zv-card svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zv-card .zd-stop svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.zv-card .zd-send svg{width:22px;height:22px}
+.zd-send{position:relative}
+.zd-send[data-nudge]{animation:zd-nudge 1.6s ease-in-out infinite}
+@keyframes zd-nudge{0%,100%{box-shadow:inset 0 1px 2px #ffffff4d,0 0 0 0 color-mix(in srgb,var(--accent-mid) 45%,transparent)}50%{box-shadow:inset 0 1px 2px #ffffff4d,0 0 0 9px color-mix(in srgb,var(--accent-mid) 0%,transparent)}}
+/* "Tap to send": a small tip above the send button, only before the first send */
+.zd-tip{position:absolute;right:0;bottom:calc(100% + 12px);padding:8px 13px;border-radius:12px;background:var(--z-ui-text);color:#fff;font-size:14px;font-weight:550;white-space:nowrap;pointer-events:none;
+  box-shadow:0 6px 20px rgb(15 23 42/18%);animation:zd-tip-in .3s .5s cubic-bezier(.2,.7,.2,1) both,zd-tip-bob 1.6s 1s ease-in-out infinite}
+.zd-tip::after{content:"";position:absolute;right:22px;top:100%;border:7px solid transparent;border-top-color:var(--z-ui-text)}
+@keyframes zd-tip-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes zd-tip-bob{50%{transform:translateY(-3px)}}
+
+/* ── The board and the lesson ── */
+.zd-board{position:absolute;inset:64px 0 calc(var(--dock-bottom) + 72px);display:flex;flex-direction:column;align-items:center;padding:0 24px;transition:bottom .45s cubic-bezier(.2,.7,.2,1)}
+.zd-title{margin:4px 0 10px;font:600 clamp(22px,2.6vw,30px)/1.2 "Zd Inter",sans-serif;letter-spacing:-.02em;color:var(--ink);text-align:center;clip-path:inset(0 100% 0 0)}
+.zd-stage{position:relative;flex:1;min-height:0;width:100%;max-width:1240px}
+/* The picture fills exactly the space left to it and scales as one piece inside it. */
+.zd-stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+  .zd-board{inset:60px 0 calc(var(--dock-bottom) + 64px);padding:0 10px}
+}
+.zd-ink{fill:none;stroke:var(--b-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.zd-ink.thin{stroke-width:1.6}
+.zd-ink.bold{stroke-width:3.2}
+.zd-dash{stroke-dasharray:7 7}
+.zd-soft{fill:var(--b-soft)}
+.zd-shade{fill:var(--b-shade)}
+.zd-mid{fill:var(--b-mid)}
+.zd-label{font:500 21px "Zd STIX","STIX Two Text",Georgia,serif;fill:var(--b-deep)}
+.zd-label.sans{font:500 17px "Zd Inter",sans-serif;fill:var(--z-ui-textSoft)}
+.zd-label.big{font-size:30px;fill:var(--b-deep)}
+.zd-label.num{font-size:26px}
+.zd-label.small{font-size:18px}
+.zd-hide{opacity:0}
+/* On a phone the picture is smaller, so its words are set larger to stay easy to read. */
+.zd-narrow .zd-label{font-size:27px}
+.zd-narrow .zd-label.sans{font-size:23px}
+.zd-narrow .zd-label.big{font-size:36px}
+.zd-narrow .zd-label.num{font-size:31px}
+.zd-narrow .zd-label.small{font-size:22px}
+/* Highlight (HighlightOverlay): a soft halo on the part being talked about, and a sweep under words */
+.zd-glow{fill:none;stroke:var(--b-mid);stroke-opacity:.36;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;animation:zd-glow-in .3s ease-out both,ai-stroke-glow-pulse 1.5s .3s ease-in-out infinite}
+.zd-glow-core{fill:none;stroke:var(--b-mid);stroke-linecap:round;stroke-linejoin:round;pointer-events:none;animation:zd-glow-in .3s ease-out both}
+.zd-wash{fill:var(--b-mid);fill-opacity:.09;animation:zd-glow-in .3s ease-out both}
+.zd-beam{stroke:url(#zd-beam);stroke-width:2;stroke-linecap:round;stroke-dasharray:900;animation:ai-underline-sweep .38s cubic-bezier(.16,1,.3,1) forwards}
+.zd-glow[data-out],.zd-glow-core[data-out],.zd-wash[data-out],.zd-beam[data-out],.zd-ribbon[data-out]{animation:zd-glow-out .35s ease-in forwards}
+@keyframes ai-stroke-glow-pulse{0%,100%{opacity:.86}50%{opacity:1}}
+@keyframes ai-underline-sweep{from{stroke-dashoffset:900;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
+@keyframes zd-glow-in{from{opacity:0}}
+@keyframes zd-glow-out{to{opacity:0}}
+
+/* The pen (BoardFollowCursor while drawing): a small blue dot that rides the tip of every stroke */
+.zd-pen{position:absolute;left:0;top:0;z-index:45;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#16689E;box-shadow:0 0 8px rgba(22,104,158,.55);opacity:0;transition:opacity .2s;pointer-events:none;will-change:transform}
+.zd-pen[data-on]{opacity:1}
+
+/* Sound refused by the browser: the lesson goes on drawing in time, and this button (where the composer's
+   placeholder sits) brings the voice in at the point the lesson has reached */
+.zd .zd-sound{position:absolute;left:calc(50% - var(--dock-width) / 2 + 58px);bottom:calc(var(--dock-bottom) + 9px);z-index:70;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+  background:linear-gradient(155deg,var(--accent-mid),var(--accent-deep));color:#fff;font:600 15px/1 "Zd Inter",sans-serif;box-shadow:0 8px 22px color-mix(in srgb,var(--accent-mid) 32%,transparent);cursor:pointer;animation:zd-tip-in .3s both,zd-nudge 1.6s ease-in-out infinite}
+.zd:has(.zd-sound) .zv-text::before{opacity:0}
+.zd-sound svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── The shelf (follow-ups), used for the sign-up close ── */
+.zv-shelf{position:absolute;left:50%;transform:translateX(-50%);width:var(--dock-width);bottom:calc(var(--dock-bottom) + 70px);z-index:40;padding:14px;animation:zd-shelf-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zd-shelf-in{from{opacity:0;transform:translate(-50%,14px)}}
+.zv-shelf h2{margin:0 2px 4px;font:650 18px/1.3 "Zd Inter",sans-serif;letter-spacing:-.015em;color:var(--z-ui-text)}
+.zv-shelf p{margin:0 2px 12px;font-size:14.5px;line-height:1.45;color:var(--z-ui-textMuted)}
+.zv-suggestions{display:grid;gap:8px}
+.zd .zv-shelf .zv-prompt{display:flex;align-items:center;justify-content:flex-start;gap:13px;width:100%;min-height:58px;padding:11px 13px;border-radius:16px;border:1px solid var(--z-ui-border);background:#fff;text-align:left;text-decoration:none;color:var(--z-ui-text);font-size:16px;font-weight:550;transition:background-color .15s,border-color .15s,transform .15s}
+.zd .zv-shelf .zv-prompt:hover{background:#f6f9ff;border-color:color-mix(in srgb,var(--accent-mid) 30%,transparent)}
+.zd .zv-shelf .zv-prompt:active{transform:scale(.985)}
+.zv-prompt small{display:block;font-size:13px;font-weight:450;color:var(--z-ui-textMuted)}
+.zv-tile{display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:13px;background:var(--b-soft);color:var(--accent-mid)}
+.zv-tile svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zv-prompt>svg{flex:none;margin-left:auto;width:18px;height:18px;fill:none;stroke:var(--z-ui-textMuted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zd .zv-shelf .zv-prompt.zd-go{background:linear-gradient(155deg,var(--accent-mid),var(--accent-deep));border-color:transparent;color:#fff;box-shadow:inset 0 1px 2px #ffffff4d,0 4px 14px color-mix(in srgb,var(--accent-mid) 30%,transparent)}
+.zd .zv-shelf .zv-prompt.zd-go:hover{filter:brightness(1.06)}
+.zd-go .zv-tile{background:#ffffff2e;color:#fff}
+.zd-go small{color:#ffffffc7}
+.zd-go>svg{stroke:#fff}
+
+/* ── The teacher lab: the lab itself fills the screen; the sign-up card rests on a soft veil ── */
+.zd-lab{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.zd-veil{position:absolute;inset:0;z-index:30;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:zd-glow-in .3s both}
+.zd[data-demo="lab"] .zv-shelf{bottom:max(20px,env(safe-area-inset-bottom,0px));max-width:520px}
+
+@media(prefers-reduced-motion:reduce){
+  .zd,.zd *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

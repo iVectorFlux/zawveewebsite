@@ -71,7 +71,7 @@ function bounce(){
 }
 
 scene.addEventListener('click',event=>{
-  if(!event.target.closest('a'))bounce()
+  if(!event.target.closest('a,.launch'))bounce()
 })
 scene.addEventListener('keydown',event=>{
   if(event.target===scene && ['Enter',' '].includes(event.key)){
