@@ -24,8 +24,10 @@ p{font-size:clamp(16px,min(1.65vw,2.65dvh),30px);margin-top:.8em;letter-spacing:
 .triangle{left:54%;top:76%;--h:14dvh}
 .magnet{left:69%;top:56%;--h:15dvh}
 .watch{left:87%;top:38%;--h:17dvh}
-.launch{position:absolute;left:86%;top:84%;translate:-50% 0;background:#124d41;color:white;padding:.95em 1.55em;
+.launch{border:0;font:inherit;cursor:pointer;position:absolute;left:86%;top:84%;translate:-50% 0;background:#124d41;color:white;padding:.95em 1.55em;
   border-radius:100px;white-space:nowrap;font-size:clamp(15px,1.38vw,25px);box-shadow:0 4px #062f25,0 10px 20px #00442b22}
+
+.launch:focus-visible{outline:3px solid #ffb51b;outline-offset:4px}
 
 .ball{z-index:2;width:clamp(24px,min(3.6vw,5.8dvh),70px);aspect-ratio:1;position:absolute;top:0;left:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff7c5 0%,#ffb443 10%,#ff6b24 38%,#e33a0c 76%,#ad3517);box-shadow:inset -2px -3px 4px #9a2d1952,0 5px 8px #a7441124;transform-origin:50% 100%;visibility:hidden}
 
