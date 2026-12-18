@@ -18,7 +18,8 @@ function bounce(){
     const box = stop.getBoundingClientRect()
     return {x:box.left-left+box.width*offsets[i], y:box.top-top-radius}
   })
-  const origin = {x:width*(narrow ? .015 : .19), y:-radius*2}
+  // Enter below the header from the left edge on narrow screens.
+  const origin = narrow ? {x:-radius*2, y:height*.247} : {x:width*.19, y:-radius*2}
   const lifts = narrow ? [0,.08,.072,.13,.04,.05,.071] : [0,.15,.154,.141,.155,.145,.169]
   const frames = []
   const impacts = []
