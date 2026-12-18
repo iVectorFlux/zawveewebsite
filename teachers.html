@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zawvee — interactive labs for teachers</title>
-<meta name="description" content="Explore four interactive experiments in your classroom with Zawvee.">
-<link rel="stylesheet" href="brand.css?v=11">
-<link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="teachers.css">
-<script defer src="lab.js"></script>
-<script defer src="teachers.js"></script>
+<meta name="description" content="Bring lessons to life with interactive classroom labs from Zawvee.">
+<link rel="stylesheet" href="brand.css?v=15">
+<link rel="stylesheet" href="teachers.css?v=15">
+<script defer src="teachers.js?v=15"></script>
 </head>
 <body>
-<main class="classroom">
+<main class="classroom" tabindex="0" aria-label="teacher page. press enter or tap the scene to bounce the ball.">
   <header>
     <svg viewBox="112 167 462 355" aria-hidden="true">
       <clipPath id="pages">
@@ -27,16 +25,17 @@
     <h1>bring lessons to <em>life.<svg viewBox="0 0 160 15" aria-hidden="true"><path d="M2 13Q68 -7 158 7Q162 10 154 10Q76 6 2 15Z"/></svg></em></h1>
     <p>interactive labs for your classroom</p>
   </section>
-  <div class="track">
-    <svg class="path" aria-hidden="true"><path/></svg>
-      <button class="stop globe" data-lesson="0"><img src="assets/globe.webp" alt=""><span>earth</span></button>
-      <button class="stop flask" data-lesson="1"><img src="assets/flask.webp" alt=""><span>chemistry</span></button>
-      <button class="stop triangle" data-lesson="2"><img src="assets/triangle.webp" alt=""><span>geometry</span></button>
-      <button class="stop magnet" data-lesson="3"><img src="assets/magnet.webp" alt=""><span>physics</span></button>
-    <button class="launch" data-lesson="0">open teacher lab <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    <div class="ball" aria-hidden="true"></div>
+  <div class="track" aria-hidden="true">
+    <svg class="path"><path/></svg>
+    <img class="stop globe" src="assets/globe.webp" alt="">
+    <img class="stop flask" src="assets/flask.webp" alt="">
+    <img class="stop atom" src="assets/atom.webp" alt="">
+    <img class="stop triangle" src="assets/triangle.webp" alt="">
+    <img class="stop magnet" src="assets/magnet.webp" alt="">
+    <img class="stop watch" src="assets/watch.webp" alt="">
+    <div class="ball"></div>
   </div>
-  <button class="replay" aria-label="replay animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.8 8"/></svg>replay</button>
+  <div class="launch">open teacher lab</div>
 </main>
 </body>
 </html>

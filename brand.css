@@ -19,3 +19,8 @@ header{
 }
 header svg{width:1.06em;height:auto;translate:0 .055em}
 @media (max-height:480px){header{font-size:clamp(20px,6vh,28px);top:3%}}
+
+.switch{display:flex;align-items:center;gap:.55em;color:inherit;position:absolute;top:4%;right:4%;font-size:clamp(15px,1.3vw,22px);height:clamp(30px,min(3.1vw,5.3vh),60px);text-decoration:none;letter-spacing:-.025em}
+.switch svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.switch:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #147359;outline-offset:4px}
