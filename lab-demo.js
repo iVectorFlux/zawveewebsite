@@ -10,33 +10,19 @@
     const { S, root } = O
     root.innerHTML = `<iframe class="zd-lab" title="Water cycle lab" src="labs/water-cycle.html?view=${narrow.matches ? 'mobile' : 'desktop'}" allow="autoplay"></iframe>`
     const frame = root.querySelector('iframe')
-    frame.addEventListener('load', () => { try { frame.contentWindow.focus() } catch {} })
-
-    function signUp(again) {
-      if (root.querySelector('.zv-shelf')) return
-      const veil = document.createElement('div')
-      veil.className = 'zd-veil'
-      // Only one choice on the card; a tap beside it (or Escape) closes the lab.
-      veil.addEventListener('click', () => O.close())
-      root.appendChild(veil)
-      D.shelf(root, {
-        title: again ? 'Bring zawvee labs to your class' : 'That’s a zawvee lab.',
-        text: 'Every lab comes with an AI guide that explains it out loud, step by step. Sign up free to open the whole library for your class.',
-        actions: [
-          { label: 'Sign up free', sub: 'For teachers and schools', icon: 'school', href: D.SIGNUP_URL, primary: true },
-        ],
-      })
-    }
+    frame.addEventListener('load', () => {
+      if (!root.querySelector('dialog[open]')) frame.contentWindow.focus()
+    })
 
     const onMessage = e => {
       if (e.source !== frame.contentWindow || !e.data) return
       if (e.data.type === 'close-preview-modal') O.close()
-      if (e.data.type === 'zawvee-demo-done') S.later(() => signUp(false), 700)
-      if (e.data.type === 'zawvee-demo-gated') signUp(true)
+      if (e.data.type === 'zawvee-demo-done') S.later(() => D.signup(O), 700)
+      if (e.data.type === 'zawvee-demo-gated') D.signup(O)
     }
     addEventListener('message', onMessage)
     S.onEnd(() => removeEventListener('message', onMessage))
-    if (D.seen('lab')) frame.addEventListener('load', () => S.later(() => signUp(true), 600), { once: true })
+    if (D.seen('lab')) S.later(() => D.signup(O), 600)
   }
 
   document.addEventListener('DOMContentLoaded', () => {

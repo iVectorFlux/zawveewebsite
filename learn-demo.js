@@ -81,7 +81,7 @@
     const O = D.overlay('learn', 'zawvee demo: how to measure the height of a tree')
     const { S, root } = O
     const once = D.seen('learn')
-    // A visitor who has already watched gets the sign-up shelf, so the voice is only fetched for a first watch.
+    // A visitor who has already watched gets the early access invitation, so the voice is only fetched for a first watch.
     const voice = once ? null : D.Voice(S, 'learn', root)
 
     // ── The app's frame: top bar, page pill, composer ──
@@ -281,26 +281,14 @@
         <button class="zv-primary" type="button" aria-label="Dictate question" tabindex="-1">${D.ICON.mic}</button>`
     }
 
-    function signUp(again) {
+    function signUp() {
       composeIdle()
       head.mood('happy')
       S.later(() => head.mood('normal'), 2000)
-      const card = D.shelf(root, {
-        title: again ? 'Ready to ask your own question?' : 'Now it’s your turn.',
-        text: again
-          ? 'You’ve seen how zawvee teaches. Sign up free to ask it anything you’re curious about.'
-          : 'Ask zawvee anything, and it draws and explains it just like this. Sign up free to keep learning.',
-        actions: [
-          { label: 'Sign up free', sub: 'Ask your own questions', icon: 'user', href: D.SIGNUP_URL, primary: true },
-        ],
-      })
-      const fit = () => { board.style.bottom = card.offsetHeight + 84 + 'px' }
-      fit()
-      addEventListener('resize', fit)
-      S.onEnd(() => removeEventListener('resize', fit))
+      D.signup(O)
     }
 
-    if (once) { finished(); signUp(true); return }
+    if (once) { finished(); signUp(); return }
     composeTyped()
 
     // ── The lesson ──
@@ -327,7 +315,7 @@
         pen.off()
         D.markSeen('learn')
         await S.wait(700)
-        signUp(false)
+        signUp()
       } catch (e) { if (e !== D.STOP) throw e }
     }
     const go = p => S.go(p)

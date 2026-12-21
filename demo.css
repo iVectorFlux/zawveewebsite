@@ -199,30 +199,59 @@ html.zd-lock,html.zd-lock body{overflow:hidden}
 .zd:has(.zd-sound) .zv-text::before{opacity:0}
 .zd-sound svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── The shelf (follow-ups), used for the sign-up close ── */
-.zv-shelf{position:absolute;left:50%;transform:translateX(-50%);width:var(--dock-width);bottom:calc(var(--dock-bottom) + 70px);z-index:40;padding:14px;animation:zd-shelf-in .42s cubic-bezier(.2,.7,.2,1) both}
-@keyframes zd-shelf-in{from{opacity:0;transform:translate(-50%,14px)}}
-.zv-shelf h2{margin:0 2px 4px;font:650 18px/1.3 "Zd Inter",sans-serif;letter-spacing:-.015em;color:var(--z-ui-text)}
-.zv-shelf p{margin:0 2px 12px;font-size:14.5px;line-height:1.45;color:var(--z-ui-textMuted)}
-.zv-suggestions{display:grid;gap:8px}
-.zd .zv-shelf .zv-prompt{display:flex;align-items:center;justify-content:flex-start;gap:13px;width:100%;min-height:58px;padding:11px 13px;border-radius:16px;border:1px solid var(--z-ui-border);background:#fff;text-align:left;text-decoration:none;color:var(--z-ui-text);font-size:16px;font-weight:550;transition:background-color .15s,border-color .15s,transform .15s}
-.zd .zv-shelf .zv-prompt:hover{background:#f6f9ff;border-color:color-mix(in srgb,var(--accent-mid) 30%,transparent)}
-.zd .zv-shelf .zv-prompt:active{transform:scale(.985)}
-.zv-prompt small{display:block;font-size:13px;font-weight:450;color:var(--z-ui-textMuted)}
-.zv-tile{display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:13px;background:var(--b-soft);color:var(--accent-mid)}
-.zv-tile svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.zv-prompt>svg{flex:none;margin-left:auto;width:18px;height:18px;fill:none;stroke:var(--z-ui-textMuted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.zd .zv-shelf .zv-prompt.zd-go{background:linear-gradient(155deg,var(--accent-mid),var(--accent-deep));border-color:transparent;color:#fff;box-shadow:inset 0 1px 2px #ffffff4d,0 4px 14px color-mix(in srgb,var(--accent-mid) 30%,transparent)}
-.zd .zv-shelf .zv-prompt.zd-go:hover{filter:brightness(1.06)}
-.zd-go .zv-tile{background:#ffffff2e;color:#fff}
-.zd-go small{color:#ffffffc7}
-.zd-go>svg{stroke:#fff}
+.zd-lab{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:white}
 
-/* ── The teacher lab: the lab itself fills the screen; the sign-up card rests on a soft veil ── */
-.zd-lab{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
-.zd-veil{position:absolute;inset:0;z-index:30;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:zd-glow-in .3s both}
-.zd[data-demo="lab"] .zv-shelf{bottom:max(20px,env(safe-area-inset-bottom,0px));max-width:520px}
-
+/* Early access invitation and embedded form */
+.zd-signup{
+  --green:#124d41;
+  position:fixed;inset:0;margin:auto;padding:0;border:0;
+  width:min(440px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);
+  background:#fffdf7;color:#22201e;border-radius:28px;text-align:center;
+  font:400 16px/1.4 "DM Sans",sans-serif;box-shadow:0 18px 80px #102f3952;
+  overscroll-behavior:contain;animation:zd-open .32s ease-out both
+}
+.zd-signup::backdrop{background:#142e3d57;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.zd-signup [hidden]{display:none}
+.zd-signup .zd-exit,.zd-signup .zd-back{
+  display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:#ffffffeb;color:#163c37;border:1px solid #10392c18
+}
+.zd-exit{position:absolute;right:12px;top:12px;z-index:1}
+.zd-signup button:hover{background:#e9f3ee}
+.zd-signup svg{width:20px;height:20px}
+.zd-signup-link svg,.zd-back svg,.zd-external svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zd-signup :focus-visible{outline:3px solid #178773;outline-offset:4px}
+.zd-scene{height:clamp(104px,21dvh,164px);background:url(assets/lake.webp) center 91% /cover}
+.zd[data-demo="lab"] .zd-scene{
+  display:flex;justify-content:center;align-items:center;gap:5%;
+  background-color:#e6f3ec;
+  background-image:linear-gradient(#719c9522 1px,transparent 1px),linear-gradient(90deg,#719c9522 1px,transparent 1px);
+  background-size:24px 24px
+}
+.zd-scene img{height:46%;max-width:19%;object-fit:contain;filter:drop-shadow(0 6px 4px #23432b26);rotate:-10deg}
+.zd-scene img:nth-child(2){height:62%;rotate:6deg}
+.zd-scene img:last-child{rotate:12deg}
+.zd-invite-body{padding:clamp(19px,4dvh,32px) 24px 30px}
+.zd-signup h2{margin:0;font:inherit;font-size:clamp(25px,5vw,31px);letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
+.zd-signup p{font:inherit;color:#505d56;margin:12px auto 24px;max-width:330px;text-wrap:balance;letter-spacing:-.012em}
+.zd-signup-link{
+  display:inline-flex;gap:12px;align-items:center;justify-content:center;
+  min-height:52px;padding:12px 23px;background:var(--green);border-radius:999px;
+  color:white;text-decoration:none;letter-spacing:-.015em;font-size:17px;
+  box-shadow:0 3px #072f28,0 7px 16px #124d4124;transition:background .2s,transform .2s
+}
+.zd-signup-link:hover{background:#196554;transform:translateY(-2px)}
+.zd-signup-link:active{transform:translateY(2px);box-shadow:none}
+.zd-signup:has(.zd-registration:not([hidden])){width:min(570px,100vw - 24px);background:white}
+.zd-registration{display:flex;flex-direction:column;height:min(870px,100dvh - 32px)}
+.zd-form-top{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;min-height:64px;padding:0 12px;background:#f1f7f2}
+.zd-form-top h2{font-size:clamp(18px,4.5vw,23px)}
+.zd-form-body{position:relative;flex:1;min-height:0;margin:0 clamp(10px,4vw,24px)}
+.zd-form-body [role=status]{position:absolute;inset:32px 0 auto;color:#52675e}
+.zd-form-body iframe{position:relative;width:100%;height:100%;border:none;display:block;opacity:0;user-select:auto}
+.zd-external{display:inline-flex;align-self:center;align-items:center;gap:5px;color:var(--green);font-size:14px;min-height:46px;text-underline-offset:3px}
+.zd-external svg{width:16px;height:16px}
+@media(max-height:500px){.zd-scene,.zd[data-demo="lab"] .zd-scene{display:none}}
 @media(prefers-reduced-motion:reduce){
-  .zd,.zd *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .zd,.zd *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }

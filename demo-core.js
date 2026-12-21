@@ -2,8 +2,8 @@
 // Nothing here calls an API: the voice is recorded mp3 (assets/demo/audio) and every word's timing is in
 // assets/demo/timings.js, so drawing, highlighting and the buddy's mouth all follow the real voice.
 (() => {
-  // Where "sign up" goes. Point this at the real sign-up page when it exists.
-  const SIGNUP_URL = '#signup'
+  const SIGNUP_URL = 'https://tally.so/r/o9O91O'
+  const EMBED_URL = SIGNUP_URL.replace('/r/', '/embed/') + '?alignLeft=1&hideTitle=1&transparentBackground=1'
   const AUDIO = 'assets/demo/audio/'
   const STOP = Symbol('stop')
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
@@ -293,7 +293,7 @@
     root.setAttribute('aria-label', label)
     const opener = document.activeElement
     document.documentElement.classList.add('zd-lock')
-    const keys = e => { if (e.key === 'Escape') api.close() }
+    const keys = e => { if (e.key === 'Escape' && !root.querySelector('dialog[open]')) api.close() }
     addEventListener('keydown', keys)
     const api = {
       S, root,
@@ -331,32 +331,77 @@
     }
   }
 
-  // The follow-up shelf (zv-shelf) the app shows when a lesson ends, here closing with sign-up.
-  function shelf(root, { title, text, actions }) {
-    root.querySelector('.zv-shelf')?.remove()
-    const el = document.createElement('div')
-    el.className = 'zv-shelf zv-card'
-    el.setAttribute('role', 'region')
-    el.setAttribute('aria-label', title)
-    el.innerHTML = `<h2></h2><p></p><div class="zv-suggestions"></div>`
-    el.querySelector('h2').textContent = title
-    el.querySelector('p').textContent = text
-    const list = el.querySelector('.zv-suggestions')
-    actions.forEach(a => {
-      const b = document.createElement(a.href ? 'a' : 'button')
-      b.className = 'zv-prompt' + (a.primary ? ' zd-go' : '')
-      if (a.href) b.href = a.href; else b.type = 'button'
-      b.innerHTML = `<span class="zv-tile">${ICON[a.icon] || ''}</span><span><span class="zd-l"></span><small></small></span>${ICON.arrow}`
-      b.querySelector('.zd-l').textContent = a.label
-      b.querySelector('small').textContent = a.sub || ''
-      if (!a.sub) b.querySelector('small').remove()
-      if (a.onClick) b.addEventListener('click', a.onClick)
-      list.appendChild(b)
+  // Both demos end in the same dialog. Load the external form only on request.
+  function signup({ root, close, S }) {
+    if (root.querySelector('.zd-signup')) return
+    const teacher = root.dataset.demo === 'lab'
+    const dialog = document.createElement('dialog')
+    dialog.className = 'zd-signup'
+    dialog.setAttribute('aria-labelledby', 'zd-invite-title')
+    dialog.innerHTML = `
+      <button class="zd-exit" type="button" aria-label="close demo">${ICON.close}</button>
+      <div class="zd-invite">
+        <div class="zd-scene" aria-hidden="true">
+          ${teacher ? '<img src="assets/globe.webp" alt=""><img src="assets/flask.webp" alt=""><img src="assets/triangle.webp" alt="">' : ''}
+        </div>
+        <div class="zd-invite-body">
+          <h2 id="zd-invite-title">${teacher ? 'bring zawvee to your class' : 'what will you ask next?'}</h2>
+          <p>${teacher ? 'get notified when interactive labs are ready for your classroom.' : 'get notified when you can explore your own questions with zawvee.'}</p>
+          <a href="${SIGNUP_URL}" class="zd-signup-link" autofocus>sign up for early access
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="zd-registration" hidden>
+        <div class="zd-form-top">
+          <button type="button" class="zd-back" aria-label="back to invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <h2 id="zd-form-title">zawvee early access</h2>
+        </div>
+        <div class="zd-form-body">
+          <div role="status">loading form…</div>
+          <iframe title="Zawvee Platform Early Access"></iframe>
+        </div>
+        <a href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer" class="zd-external">open form in a new tab ${ICON.arrow}</a>
+      </div>`
+    const invite = dialog.querySelector('.zd-invite')
+    const entry = dialog.querySelector('.zd-signup-link')
+    const panel = dialog.querySelector('.zd-registration')
+    const back = dialog.querySelector('.zd-back')
+    const form = dialog.querySelector('iframe')
+    function showForm(open) {
+      invite.hidden = open
+      panel.hidden = !open
+      dialog.setAttribute('aria-labelledby', open ? 'zd-form-title' : 'zd-invite-title')
+      if (open && !form.hasAttribute('src')) {
+        form.addEventListener('load', () => {
+          panel.querySelector('[role=status]').hidden = true
+          form.style.opacity = '1'
+        }, { once: true })
+        form.src = EMBED_URL
+      }
+      dialog.scrollTop = 0
+      const focus = open ? back : entry
+      focus.focus({ preventScroll: true })
+    }
+    entry.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      showForm(true)
     })
-    root.appendChild(el)
-    requestAnimationFrame(() => list.querySelector('a,button')?.focus({ preventScroll: true }))
-    return el
+    back.addEventListener('click', () => showForm(false))
+    dialog.querySelector('.zd-exit').addEventListener('click', () => close())
+    dialog.addEventListener('cancel', e => {
+      e.preventDefault()
+      if (panel.hidden) close()
+      else showForm(false)
+    })
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog && panel.hidden) close()
+    })
+    root.appendChild(dialog)
+    dialog.showModal()
+    S.onEnd(() => dialog.close())
   }
 
-  window.ZawveeDemo = { ICON, STOP, SIGNUP_URL, Session, Voice, Mascot, Pen, overlay, shelf, tween, ease, seen, markSeen, quiet }
+  window.ZawveeDemo = { ICON, STOP, Session, Voice, Mascot, Pen, overlay, signup, tween, ease, seen, markSeen, quiet }
 })()
