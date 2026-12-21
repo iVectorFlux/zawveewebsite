@@ -3007,7 +3007,7 @@
     /* Balanced golden stage height (~355px on iPhone 390x844): never stretched into a 580px tall needle, never cramped! */
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-stage,
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-stage {
-      flex: 0 0 auto !important; height: clamp(310px, 48dvh, 390px) !important; min-height: 310px !important; max-height: 390px !important;
+      flex: 0 0 auto !important; height: clamp(220px, min(48dvh, 100dvh - 354px), 390px) !important; min-height: 220px !important; max-height: 390px !important;
       width: 100% !important;
     }
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-controls,
@@ -3054,10 +3054,10 @@
     }
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-stage,
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-stage {
-      flex: 0 0 285px !important;
-      height: 285px !important;
-      min-height: 285px !important;
-      max-height: 285px !important;
+      flex: 0 0 clamp(185px, 100dvh - 330px, 245px) !important;
+      height: clamp(185px, 100dvh - 330px, 245px) !important;
+      min-height: clamp(185px, 100dvh - 330px, 245px) !important;
+      max-height: clamp(185px, 100dvh - 330px, 245px) !important;
     }
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .phone-controls,
     html:not(.admin-view-pill):not(.admin-view-drawer):not(.admin-view-all):not(.admin-showcase) .mobile-phone-frame .phone-controls {
@@ -3728,7 +3728,7 @@
   })();
   </script>
   <script src="../assets/demo/timings.js?v=5"></script>
-  <script src="../demo-core.js?v=5"></script>
-  <script src="water-cycle-tour.js?v=5"></script>
+  <script src="../demo-core.js?v=7"></script>
+  <script src="water-cycle-tour.js?v=7"></script>
 </body>
 </html>

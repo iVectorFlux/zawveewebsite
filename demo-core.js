@@ -332,7 +332,7 @@
   }
 
   // Both demos end in the same dialog. Load the external form only on request.
-  function signup({ root, close, S }) {
+  function signup({ root, close, S }, { direct = false } = {}) {
     if (root.querySelector('.zd-signup')) return
     const teacher = root.dataset.demo === 'lab'
     const dialog = document.createElement('dialog')
@@ -388,6 +388,18 @@
       e.preventDefault()
       showForm(true)
     })
+    // A signup started from the sliders returns to the same lab state.
+    if (direct) {
+      const exit = dialog.querySelector('.zd-exit')
+      exit.setAttribute('aria-label', 'return to lab')
+      back.style.visibility = 'hidden'
+      showForm(true)
+      exit.addEventListener('click', () => dialog.close())
+      dialog.addEventListener('close', () => dialog.remove(), { once: true })
+      root.appendChild(dialog)
+      dialog.showModal()
+      return
+    }
     back.addEventListener('click', () => showForm(false))
     dialog.querySelector('.zd-exit').addEventListener('click', () => close())
     dialog.addEventListener('cancel', e => {
