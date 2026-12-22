@@ -163,6 +163,7 @@
     const v = {
       // Must be called inside the click handler: the visitor's tap is what lets the sound start.
       start() {
+        if (!started) S.frame(tick)
         started = true
         setWall(0, true)
         lastMove = now()
@@ -212,9 +213,8 @@
         if (w) level = .35 + .55 * Math.abs(Math.sin((t - w[1]) / 1000 * Math.PI * 7))
       }
       listeners.forEach(fn => fn(line, level, t))
-      S.frame(tick)
+      if (!ended) S.frame(tick)
     }
-    S.frame(tick)
     return v
   }
 
@@ -293,6 +293,7 @@
     root.setAttribute('aria-label', label)
     const opener = document.activeElement
     document.documentElement.classList.add('zd-lock')
+    document.dispatchEvent(new Event('zawvee-demo-visibility'))
     const keys = e => { if (e.key === 'Escape' && !root.querySelector('dialog[open]')) api.close() }
     addEventListener('keydown', keys)
     const api = {
@@ -303,6 +304,7 @@
         S.end()
         removeEventListener('keydown', keys)
         document.documentElement.classList.remove('zd-lock')
+        document.dispatchEvent(new Event('zawvee-demo-visibility'))
         if (now || quiet.matches) root.remove()
         else { root.dataset.leaving = ''; setTimeout(() => root.remove(), 260) }
         if (opener && opener.focus) opener.focus({ preventScroll: true })

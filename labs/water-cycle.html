@@ -1437,7 +1437,7 @@
       const h = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 0) || (isMini ? 104 : (canvas.id === 'desktopCanvas' ? 490 : 285));
       if (w <= 0 || h <= 0) return;
 
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const targetW = Math.round(w * dpr);
       const targetH = Math.round(h * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -1847,9 +1847,30 @@
     }
 
     // Animation Loop
-    function animate() {
-      state.time += 0.03;
-      updatePhysics();
+    // Keep the original 60 Hz physics speed, drawing at most 30 frames
+    // per second even on 120 Hz screens. Never catch up a background tab.
+    let lastDraw = -Infinity;
+    let lastStep = 0;
+    let covered = false, simulationFrame;
+    window.addEventListener('message', event => {
+      if (event.source !== parent || event.data?.type !== 'zawvee-lab-covered') return;
+      covered = event.data.covered;
+      cancelAnimationFrame(simulationFrame);
+      if (!covered) simulationFrame = requestAnimationFrame(animate);
+    });
+    function animate(now) {
+      if (covered) return;
+      simulationFrame = requestAnimationFrame(animate);
+      if (now - lastDraw < 32) return;
+      lastDraw = now;
+      const elapsedSteps = Math.round((now - lastStep) * 60 / 1000);
+      lastStep += elapsedSteps * 1000 / 60;
+      const steps = Math.min(4, elapsedSteps);
+      for (let i = 0; i < steps; i++) {
+        state.time += 0.03;
+        updatePhysics();
+      }
+      const follow = 1 - Math.pow(.86, steps);
 
       // Smoothly interpolate Cinema Focus Frame position, size, settle lock-in, and opacity
       if (state.aiSpotlight) {
@@ -1868,15 +1889,15 @@
         aiFocusAnim.activeColor = tInfo.color || '#1d64e8';
         aiFocusAnim.activeLabel = sp.label || tInfo.label;
         aiFocusAnim.activeSub = sp.sub || tInfo.sub || '';
-        aiFocusAnim.opacity += (1 - aiFocusAnim.opacity) * 0.14;
-        aiFocusAnim.nx += (tInfo.nx - aiFocusAnim.nx) * 0.14;
-        aiFocusAnim.ny += (tInfo.ny - aiFocusAnim.ny) * 0.14;
-        aiFocusAnim.nw += ((tInfo.nw || 0.30) - aiFocusAnim.nw) * 0.14;
-        aiFocusAnim.nh += ((tInfo.nh || 0.28) - aiFocusAnim.nh) * 0.14;
-        aiFocusAnim.settle *= 0.84;
+        aiFocusAnim.opacity += (1 - aiFocusAnim.opacity) * follow;
+        aiFocusAnim.nx += (tInfo.nx - aiFocusAnim.nx) * follow;
+        aiFocusAnim.ny += (tInfo.ny - aiFocusAnim.ny) * follow;
+        aiFocusAnim.nw += ((tInfo.nw || 0.30) - aiFocusAnim.nw) * follow;
+        aiFocusAnim.nh += ((tInfo.nh || 0.28) - aiFocusAnim.nh) * follow;
+        aiFocusAnim.settle *= Math.pow(.84, steps);
         if (aiFocusAnim.settle < 0.01) aiFocusAnim.settle = 0;
       } else {
-        aiFocusAnim.opacity += (0 - aiFocusAnim.opacity) * 0.16;
+        aiFocusAnim.opacity += (0 - aiFocusAnim.opacity) * (1 - Math.pow(.84, steps));
         if (aiFocusAnim.opacity < 0.01) {
           aiFocusAnim.opacity = 0;
           aiFocusAnim.lastTarget = null;
@@ -1888,7 +1909,6 @@
       if (drawerCanvas && drawerCanvas.offsetParent !== null) renderSimulation(drawerCanvas, false);
       if (pillCanvas && pillCanvas.offsetParent !== null) renderSimulation(pillCanvas, true);
 
-      requestAnimationFrame(animate);
     }
 
     // =========================================================================
@@ -2411,7 +2431,7 @@
       if (initialized) return;
       initialized = true;
       syncControls();
-      requestAnimationFrame(animate);
+      simulationFrame = requestAnimationFrame(animate);
     }
 
     if (document.readyState === 'loading') {
@@ -3728,7 +3748,7 @@
   })();
   </script>
   <script src="../assets/demo/timings.js?v=5"></script>
-  <script src="../demo-core.js?v=7"></script>
+  <script src="../demo-core.js?v=18"></script>
   <script src="water-cycle-tour.js?v=7"></script>
 </body>
 </html>

@@ -58,7 +58,7 @@ function bounce(){
   frames.forEach(frame=>frame.offset/=duration)
   ball.style.visibility='visible'
   ball.style.transform=frames.at(-1).transform
-  if(quiet.matches)return
+  if(quiet.matches || document.documentElement.classList.contains('zd-lock'))return
   animations.push(ball.animate(frames,{duration,fill:'forwards'}))
   stops.forEach((stop,i)=>{
     animations.push(stop.animate([
@@ -81,3 +81,11 @@ scene.addEventListener('keydown',event=>{
 })
 quiet.addEventListener('change',bounce)
 window.addEventListener('load',()=>new ResizeObserver(bounce).observe(scene))
+
+// Leave the ball at its resting point when the full-screen lab takes over.
+document.addEventListener('zawvee-demo-visibility',()=>{
+  if(document.documentElement.classList.contains('zd-lock')){
+    animations.forEach(animation=>animation.cancel())
+    animations=[]
+  }
+})

@@ -7,11 +7,20 @@
   function open() {
     const O = D.overlay('lab', 'zawvee teacher lab: the water cycle')
     const { S, root } = O
-    root.innerHTML = `<iframe class="zd-lab" title="Water cycle lab" src="labs/water-cycle.html?v=7&view=${narrow.matches ? 'mobile' : 'desktop'}" allow="autoplay"></iframe>`
+    root.innerHTML = `<iframe class="zd-lab" title="Water cycle lab" src="labs/water-cycle.html?v=8&view=${narrow.matches ? 'mobile' : 'desktop'}" allow="autoplay"></iframe>`
     const frame = root.querySelector('iframe')
     frame.addEventListener('load', () => {
       if (!root.querySelector('dialog[open]')) frame.contentWindow.focus()
     })
+
+    // The full-screen signup dialog covers the simulation, including on return visits.
+    const visibility = new MutationObserver(() => {
+      frame.contentWindow?.postMessage({
+        type: 'zawvee-lab-covered', covered: !!root.querySelector('dialog[open]')
+      }, location.origin === 'null' ? '*' : location.origin)
+    })
+    visibility.observe(root, { childList: true })
+    S.onEnd(() => visibility.disconnect())
 
     const onMessage = e => {
       if (e.source !== frame.contentWindow || !e.data) return

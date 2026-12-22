@@ -73,7 +73,7 @@ function swell(x,y,t){
 
 // Shade the moving surface separately, leaving the painted shoreline fixed.
 const waves=document.createElement('canvas')
-waves.width=540
+waves.width=300
 waves.height=152
 const waveCtx=waves.getContext('2d')
 const pixels=waveCtx.createImageData(waves.width,waves.height)
@@ -82,17 +82,27 @@ const rows=Array.from({length:waves.height},(_,y)=>({
   strength:Math.min(y/22,1)*(.47+y/230),
   bank:Math.max(0,Math.min(310,2.36*y+14))
 }))
+// The wave directions are fixed. Cache their phases and use a periodic
+// lookup table instead of evaluating four trig functions per pixel.
+const unit=4096/(2*PI)
+const sine=Float32Array.from({length:4096},(_,i)=>sin(i/unit))
+const columns=Float32Array.from({length:waves.width},(_,i)=>i*900/waves.width)
 function lakeLight(t){
   const data=pixels.data
   const contrast=width<650?1.32:1
   let i=0
   for(const {depth,strength,bank} of rows){
-    const a=depth*.123-t*1.25, b=depth*.176-t*1.67, c=depth*.31-t*2.02
+    const a=(depth*.123-t*1.25)*unit+1024
+    const b=(depth*.176-t*1.67)*unit+1024
+    const c=(depth*.31-t*2.02)*unit
+    const d=(depth*1.05-t*2.74)*unit
     for(let j=0;j<waves.width;j++,i+=4){
-      const x=j*900/waves.width
+      const x=columns[j]
       if(x<bank)continue
-      const slope=.52*cos(a+x*.031)+.35*cos(b-x*.046)-.21*sin(c+x*.078)
-      const shimmer=sin(depth*1.05-t*2.74-x*.058+slope*3)
+      const slope=.52*sine[(a+x*(.031*unit))&4095]
+        +.35*sine[(b-x*(.046*unit))&4095]
+        -.21*sine[(c+x*(.078*unit))&4095]
+      const shimmer=sine[(d+(slope*3-x*.058)*unit)&4095]
       const facing=slope+.21*shimmer
       const lit=facing>0
       data[i]=lit?234:5
@@ -307,12 +317,15 @@ function drawBank(side,t,scale){
   p.restore()
 }
 function shoreline(t){
-  plants.clearRect(0,0,shore.width,shore.height)
+  // Only the two corners contain grass.
+  plants.clearRect(0,0,shore.height,shore.height)
+  plants.clearRect(shore.width-shore.height,0,shore.height,shore.height)
   const scale=shore.height/150
   drawBank(0,t,scale)
   drawBank(1,t,scale*.68)
 }
 
+let bankTime=-Infinity
 function paint(ms){
   if(!reduced.matches){
     frame=requestAnimationFrame(paint)
@@ -321,7 +334,10 @@ function paint(ms){
   last=ms
   const t=ms/1000
   flock(t)
-  shoreline(t)
+  if(ms-bankTime>=60 || reduced.matches){
+    shoreline(t)
+    bankTime=ms
+  }
   water.clearRect(0,0,900,152)
   water.globalAlpha=1
   water.drawImage(surface,494,23,113,61)
@@ -359,13 +375,16 @@ document.addEventListener('pointerdown',event=>{
 })
 function reset(){
   cancelAnimationFrame(frame)
-  if(document.hidden || !image.naturalWidth)return
-  const scale=Math.min(2,devicePixelRatio)
+  if(document.hidden || document.documentElement.classList.contains("zd-lock") || !image.naturalWidth)return
+  // Bound the backing stores on Retina and high-resolution shared displays.
+  const scale=Math.min(devicePixelRatio,1.5,1800/sky.clientWidth)
+  bankTime=last=-Infinity
   width=sky.clientWidth
   height=sky.clientHeight
   for(const surface of [sky,lake,shore]){
-    surface.width=surface.clientWidth*scale
-    surface.height=surface.clientHeight*scale
+    const w=Math.round(surface.clientWidth*scale), h=Math.round(surface.clientHeight*scale)
+    if(surface.width!==w)surface.width=w
+    if(surface.height!==h)surface.height=h
   }
   birds.setTransform(scale,0,0,scale,0,0)
   water.setTransform(lake.width/900,0,0,lake.height/152,0,0)
@@ -378,5 +397,6 @@ observer.observe(sky)
 observer.observe(shore)
 reduced.addEventListener('change',reset)
 document.addEventListener('visibilitychange',reset)
+document.addEventListener('zawvee-demo-visibility',reset)
 if(image.complete && image.naturalWidth)prepare()
 else image.addEventListener('load',prepare,{once:true})

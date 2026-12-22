@@ -2,9 +2,9 @@ main{position:relative;isolation:isolate;height:100vh;height:100dvh;overflow:hid
 .landscape,.landscape img,.clouds,canvas{position:absolute;bottom:0;width:100%;height:100%;pointer-events:none}
 .landscape{z-index:-2;left:50%;translate:-50%;width:max(100%,122dvh)}
 .clouds{
-  top:0;width:110%;left:-5%;
-  background:url(assets/lake.webp) center/100% 100%;
-  mask-image:linear-gradient(black 32%,transparent 40%);
+  top:0;width:110%;left:-5%;height:40%;
+  background:url(assets/lake.webp) top center/100% 250%;
+  mask-image:linear-gradient(black 80%,transparent 100%);
   animation:drift 16s ease-in-out infinite alternate -6s
 }
 .landscape canvas{height:27%}
@@ -47,7 +47,7 @@ span svg{position:absolute;left:0;bottom:-.11em;width:100%;height:.19em;fill:#ff
   box-shadow:0 0 10px #fffde4,0 0 35px 13px #ffea8a,0 0 94px 34px #ffbc5499;
   animation:sunrise 10s cubic-bezier(.25,.5,.35,1) both
 }
-@keyframes sunrise{from{top:64%;opacity:.65}to{top:51%;opacity:1}}
+@keyframes sunrise{from{transform:translateY(130%);opacity:.65}to{transform:translateY(0);opacity:1}}
 .haze{background:radial-gradient(ellipse 32% 24% at 50% 58%,#ffbd5e77,#ffce7a54 45%,transparent);animation:warmth 9s ease-out both}
 @keyframes warmth{from{opacity:.65}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.landscape canvas{display:block}}
@@ -87,3 +87,5 @@ h1{top:24%}
 @media(max-height:540px) and (orientation:landscape){
   .start{padding:.5em 1em;font-size:14px;top:42%}
 }
+
+.zd-lock main *{animation-play-state:paused!important}
