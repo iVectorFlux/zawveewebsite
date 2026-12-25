@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zawvee — interactive labs for teachers</title>
 <meta name="description" content="Bring lessons to life with interactive classroom labs from Zawvee.">
-<link rel="stylesheet" href="brand.css?v=16">
+<link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand.css?v=17">
 <link rel="stylesheet" href="teachers.css?v=17">
 <script defer src="teachers.js?v=18"></script>
-<link rel="stylesheet" href="demo.css?v=6">
+<link rel="stylesheet" href="demo.css?v=6" media="print" onload="this.media='all'">
 <script defer src="assets/demo/timings.js?v=5"></script>
 <script defer src="demo-core.js?v=18"></script>
 <script defer src="lab-demo.js?v=18"></script>
@@ -24,7 +25,10 @@
     </svg>
     zawvee
   </header>
-  <a class="switch" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> for learners</a>
+  <nav class="top-links" aria-label="Main">
+    <a class="switch" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> for learners</a>
+    <a class="switch signup" href="https://tally.so/r/o9O91O">sign up</a>
+  </nav>
   <section class="intro">
     <h1>bring lessons to <em>life.<svg viewBox="0 0 160 15" aria-hidden="true"><path d="M2 13Q68 -7 158 7Q162 10 154 10Q76 6 2 15Z"/></svg></em></h1>
     <p>interactive labs for your classroom</p>

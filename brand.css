@@ -22,15 +22,15 @@ header svg{width:1.06em;height:auto;translate:0 .055em}
 
 .switch,.start{
   display:inline-flex;align-items:center;justify-content:center;gap:.6em;
-  position:absolute;box-sizing:border-box;border-radius:999px;
+  box-sizing:border-box;border-radius:999px;
   font:inherit;letter-spacing:-.02em;color:inherit;text-decoration:none;
   white-space:nowrap;line-height:1;opacity:1;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   background:#ffffff57;border:1px solid #ffffffbd;
   box-shadow:inset 0 1px 2px #ffffff87,0 4px 14px #224a5614
 }
+.start{position:absolute;cursor:pointer}
 .switch{
-  right:4%;top:calc(4% + clamp(15px,min(1.55vw,2.65vh),30px));translate:0 -50%;
   padding:.74em 1.13em;font-size:clamp(15px,1.25vw,21px);
   transition:background .2s,box-shadow .2s
 }
@@ -42,8 +42,24 @@ header svg{width:1.06em;height:auto;translate:0 .055em}
 .switch:focus-visible{outline:3px solid #147359;outline-offset:4px}
 @media(max-aspect-ratio:1/1){
   header{left:5%;translate:none;font-size:clamp(24px,6.7vw,32px)}
-  .switch{right:5%;top:calc(4% + clamp(12px,3.35vw,16px));font-size:clamp(14px,3.7vw,17px);min-height:42px}
+}
+
+.top-links{
+  position:absolute;right:4%;top:calc(4% + clamp(15px,min(1.55vw,2.65vh),30px));
+  translate:0 -50%;display:flex;gap:10px;align-items:center;z-index:1
+}
+.top-links .signup{background:#124d41;color:white;border-color:transparent}
+.top-links .signup:hover{background:#083a31}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  header:has(+ .top-links){left:4%;translate:none;font-size:clamp(21px,6.7vw,32px)}
+  .top-links{top:calc(4% + clamp(10.5px,3.35vw,16px));gap:6px}
+  .top-links .switch{font-size:clamp(13px,3.7vw,16px);padding:.7em .9em;min-height:40px}
+}
+@media(max-width:380px){
+  .top-links .switch{padding-inline:.75em}
+  .top-links svg{display:none}
 }
 @media(max-height:480px) and (orientation:landscape){
-  .switch{top:calc(3% + clamp(10px,3vh,14px));font-size:14px;padding:.55em 1em}
+  .top-links{top:calc(3% + clamp(10px,3vh,14px))}
+  .top-links .switch{min-height:32px;padding:.55em .9em;font-size:14px}
 }
