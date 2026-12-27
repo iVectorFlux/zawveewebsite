@@ -2,8 +2,8 @@
 // Nothing here calls an API: the voice is recorded mp3 (assets/demo/audio) and every word's timing is in
 // assets/demo/timings.js, so drawing, highlighting and the buddy's mouth all follow the real voice.
 (() => {
-  const SIGNUP_URL = 'https://tally.so/r/o9O91O'
-  const EMBED_URL = SIGNUP_URL.replace('/r/', '/embed/') + '?alignLeft=1&hideTitle=1&transparentBackground=1'
+  const TEACHER_SIGNUP_URL = 'https://tally.so/r/o9O91O'
+  const EMBED_URL = TEACHER_SIGNUP_URL.replace('/r/', '/embed/') + '?alignLeft=1&hideTitle=1&transparentBackground=1'
   const AUDIO = 'assets/demo/audio/'
   const STOP = Symbol('stop')
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
@@ -348,8 +348,8 @@
         </div>
         <div class="zd-invite-body">
           <h2 id="zd-invite-title">${teacher ? 'bring zawvee to your class' : 'what will you ask next?'}</h2>
-          <p>${teacher ? 'get notified when interactive labs are ready for your classroom.' : 'get notified when you can explore your own questions with zawvee.'}</p>
-          <a href="${SIGNUP_URL}" class="zd-signup-link" autofocus>sign up for early access
+          <p>${teacher ? 'get notified when interactive labs are ready for your classroom.' : 'sign up to explore your own questions with zawvee.'}</p>
+          <a href="${teacher ? TEACHER_SIGNUP_URL : document.querySelector('.top-links .signup').href}" class="zd-signup-link" autofocus>${teacher ? 'sign up for early access' : 'sign up'}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
           </a>
         </div>
@@ -363,7 +363,7 @@
           <div role="status">loading form…</div>
           <iframe title="Zawvee Platform Early Access"></iframe>
         </div>
-        <a href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer" class="zd-external">open form in a new tab ${ICON.arrow}</a>
+        <a href="${TEACHER_SIGNUP_URL}" target="_blank" rel="noopener noreferrer" class="zd-external">open form in a new tab ${ICON.arrow}</a>
       </div>`
     const invite = dialog.querySelector('.zd-invite')
     const entry = dialog.querySelector('.zd-signup-link')
@@ -385,7 +385,7 @@
       const focus = open ? back : entry
       focus.focus({ preventScroll: true })
     }
-    entry.addEventListener('click', e => {
+    if (teacher) entry.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       e.preventDefault()
       showForm(true)

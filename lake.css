@@ -89,3 +89,21 @@ h1{top:24%}
 }
 
 .zd-lock main *{animation-play-state:paused!important}
+
+/* Learner actions use the orange, ink and warm white from the brand mark. */
+:root{--orange:#ff641b;--ink-color:#181719;--paper:#fffefa}
+main .top-links .switch,main .start,.zd[data-demo="learn"] .zd-signup-link{
+  background:var(--orange);color:var(--ink-color);border-color:transparent;
+  box-shadow:0 3px 0 #a63805,0 6px 14px #60240021;
+  transition:background .2s,box-shadow .2s
+}
+main .top-links .switch:not(.signup){
+  background:var(--paper);box-shadow:0 3px 0 #18171933,0 6px 14px #22201e14
+}
+main .top-links .switch:hover,main .start:hover,.zd[data-demo="learn"] .zd-signup-link:hover{
+  background:#ff803f
+}
+main .top-links .switch:not(.signup):hover{background:#fff0e7}
+main .top-links .switch:focus-visible,main .start:focus-visible,.zd[data-demo="learn"] .zd-signup-link:focus-visible{
+  outline:3px solid var(--ink-color);outline-offset:4px
+}
